@@ -4,7 +4,6 @@ import getFeaturedProjects from "@/lib/services/github.service";
 
 export default async function Card() {
   const data: FeaturedProject[] = await getFeaturedProjects();
-
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-8 w-full">
       {data.map((p) => (
@@ -12,7 +11,7 @@ export default async function Card() {
           key={p.id}
           className="bg-card-primary border border-white/5 rounded-xl overflow-hidden flex flex-col transition-all duration-300 hover:border-accent-primary/40 hover:shadow-[0_0_30px_rgba(123,31,53,0.15)] group"
         >
-          <div className="relative w-full aspect-[16/9] bg-main border-b border-white/5 overflow-hidden">
+          <div className="relative w-full aspect-video bg-main border-b border-white/5 overflow-hidden">
             {p.imageUrl && (
               <Image
                 src={p.imageUrl}
