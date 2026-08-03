@@ -1,7 +1,7 @@
 # 💼 Abdelrhman Mohamed Portfolio
 
 <p align="center">
-  <img src="./assets/website.png" alt="Portfolio Preview" width="100%" />
+  <img src="./assets/Screenshot.png" alt="Portfolio Preview" width="100%" />
 </p>
 
 <p align="center">
