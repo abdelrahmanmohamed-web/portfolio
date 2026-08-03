@@ -1,7 +1,5 @@
 import Card from "../ui/card";
 
-export const revalidate = 3600;
-
 export default function Projects() {
   return (
     <section

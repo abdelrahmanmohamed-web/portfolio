@@ -12,7 +12,6 @@ export default async function getRepositories(): Promise<Repo[]> {
   const repos = await octokit.paginate("GET /users/{username}/repos", {
     username: process.env.GITHUB_USERNAME as string,
   });
-  console.log("Fetching repositories...");
 
   return repos;
 }
