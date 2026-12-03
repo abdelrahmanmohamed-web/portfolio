@@ -1,6 +1,6 @@
 export default interface GitHubRepo {
   id: number;
-  title: string
+  title: string;
   name: string;
   html_url: string;
   description: string | null;

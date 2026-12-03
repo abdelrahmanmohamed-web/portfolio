@@ -6,32 +6,12 @@
 // Return result object to be used by React useActionState hook
 "use server";
 
-import * as z from "zod";
-import { ActionResponse } from "@/types/contact";
 import sendContactEmail from "@/lib/services/email.service";
-
-const contactSchema = z.object({
-  name: z
-    .string()
-    .trim()
-    .min(2, { message: "Name must be at least 2 characters long" })
-    .max(50, { message: "Name cannot exceed 50 characters" }),
-
-  email: z
-    .string()
-    .trim()
-    .min(1, { message: "Email is required" })
-    .email({ message: "Invalid email address" }),
-
-  message: z
-    .string()
-    .trim()
-    .min(10, { message: "Message must be at least 10 characters long" })
-    .max(1000, { message: "Message cannot exceed 1000 characters" }),
-});
+import { contactSchema } from "@/lib/validations/contact.schema";
+import type { ActionResponse } from "@/types/contact";
 
 export default async function submitContact(
-  prevState: ActionResponse | null,
+  _prevState: ActionResponse | null,
   formData: FormData,
 ): Promise<ActionResponse> {
   const values = {

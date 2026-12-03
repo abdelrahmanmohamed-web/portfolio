@@ -2,9 +2,7 @@
 // Send email through provider
 // Return success or failure result
 import { Resend } from "resend";
-import { ContactFormData } from "@/types/contact";
-
-const resend = new Resend(process.env.RESEND_API_KEY);
+import type { ContactFormData } from "@/types/contact";
 
 function escapeHtml(text: string): string {
   return text
@@ -20,7 +18,14 @@ export default async function sendContactEmail({
   email,
   message,
 }: ContactFormData): Promise<{ success: boolean }> {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) {
+    console.error("RESEND_API_KEY is not configured.");
+    return { success: false };
+  }
+
   try {
+    const resend = new Resend(apiKey);
     const safeName = escapeHtml(name);
     const safeEmail = escapeHtml(email);
     const safeMessage = escapeHtml(message).replace(/\n/g, "<br/>");

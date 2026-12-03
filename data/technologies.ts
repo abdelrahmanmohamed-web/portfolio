@@ -1,15 +1,13 @@
 import {
-  FaHtml5,
   FaCss3Alt,
-  FaJsSquare,
-  FaReact,
   FaGitAlt,
   FaGithub,
+  FaHtml5,
+  FaJsSquare,
+  FaReact,
 } from "react-icons/fa";
-
-import { SiTypescript, SiTailwindcss, SiShadcnui } from "react-icons/si";
-
 import { RiNextjsFill, RiSupabaseLine } from "react-icons/ri";
+import { SiShadcnui, SiTailwindcss, SiTypescript } from "react-icons/si";
 
 export const technologies = [
   { id: "html", name: "HTML5", Icon: FaHtml5 },

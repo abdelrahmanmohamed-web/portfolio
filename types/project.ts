@@ -4,7 +4,7 @@ export default interface FeaturedProject {
   description?: string;
   technologies: string[];
   repositoryUrl: string;
-  liveDemoUrl?: string ;
+  liveDemoUrl?: string;
   imageUrl?: string;
   featured: boolean;
 }

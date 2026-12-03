@@ -3,8 +3,11 @@
 // Filter only portfolio projects
 // Map GitHub response into FeaturedProject shape
 // Return clean data ready for UI
-import getRepositories from "../repositories/github.repository";
-import FeaturedProject from "@/types/project";
+
+import type FeaturedProject from "@/types/project";
+import getRepositories, {
+  getRepositoryReadme,
+} from "../repositories/github.repository";
 
 const getOrder = (topics: string[]): number => {
   const orderTopic = topics.find((t) => t.startsWith("portfolio-order-"));
@@ -33,4 +36,21 @@ export default async function getFeaturedProjects(): Promise<
     featured: true,
   }));
   return featuredProjects;
+}
+
+export async function getProjectBySlug(
+  slug: string,
+): Promise<{ project: FeaturedProject; readme: string | null } | null> {
+  const decodedSlug = decodeURIComponent(slug);
+  const projects = await getFeaturedProjects();
+  const project = projects.find(
+    (p) => p.title.toLowerCase() === decodedSlug.toLowerCase(),
+  );
+
+  if (!project) {
+    return null;
+  }
+
+  const readme = await getRepositoryReadme(project.title);
+  return { project, readme };
 }
