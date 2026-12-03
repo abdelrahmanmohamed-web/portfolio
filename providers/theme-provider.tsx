@@ -30,7 +30,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     const syncTheme = () => {
       const nextTheme = getThemeByHour(new Date().getHours());
       setTheme(nextTheme);
-      document.documentElement.setAttribute("data-theme", nextTheme);
+      document.documentElement.setAttribute("data-scene", nextTheme);
     };
 
     syncTheme();
