@@ -118,3 +118,14 @@ html[data-scene="night"] {
     -webkit-font-smoothing: antialiased;
   }
 }
+
+.nav-section-group {
+  scroll-target-group: auto;
+}
+
+.minimap-btn:is(:target-current, :focus-visible) {
+  background-color: var(--color-amber);
+  color: var(--color-ink);
+  border-radius: 0;
+  outline: none;
+}

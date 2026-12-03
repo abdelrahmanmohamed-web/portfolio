@@ -8,6 +8,8 @@ import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import "../globals.css";
+import { Footer } from "@/components/layout/footer";
+import { Header } from "@/components/layout/header";
 import { routing } from "@/i18n/routing";
 import { ThemeProvider } from "@/providers/theme-provider";
 
@@ -170,9 +172,15 @@ export default async function LocaleLayout({
       suppressHydrationWarning
       className={`${bricolage.variable} ${ibmPlexArabic.variable} ${ibmPlexMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="h-dvh w-full overflow-hidden">
         <ThemeProvider>
-          <NextIntlClientProvider>{children}</NextIntlClientProvider>
+          <NextIntlClientProvider>
+            <div className="flex h-full w-full flex-col overflow-hidden">
+              <Header />
+              <div className="flex-1 min-h-0 w-full">{children}</div>
+              <Footer />
+            </div>
+          </NextIntlClientProvider>
         </ThemeProvider>
         <script
           type="application/ld+json"
