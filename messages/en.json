@@ -1,0 +1,29 @@
+{
+  "nav": {
+    "hero": "Home",
+    "about": "About",
+    "skills": "Skills",
+    "projects": "Projects",
+    "contact": "Contact"
+  },
+  "footer": {
+    "copyright": "Abdelrhman Mohamed. All rights reserved."
+  },
+  "projects": {
+    "title": "Featured Projects",
+    "viewProject": "View Project",
+    "sourceCode": "Source Code",
+    "liveDemo": "Live Demo",
+    "backToProjects": "Back to Projects",
+    "noReadme": "No README available for this project."
+  },
+  "contact": {
+    "title": "Get In Touch",
+    "subtitle": "I'm currently open to new opportunities, freelance projects, or just chatting about software architecture. Drop a message!",
+    "nameLabel": "Name",
+    "emailLabel": "Email Address",
+    "messageLabel": "Message",
+    "submit": "Send Message",
+    "sending": "Sending..."
+  }
+}
