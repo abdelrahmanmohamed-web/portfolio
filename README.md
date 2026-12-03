@@ -45,22 +45,9 @@
 
 # 🛠 Tech Stack
 
-## Frontend
-
-- Next.js 16
-- React 19
-- TypeScript
-- Tailwind CSS 4
-- Framer Motion
-- Lucide React
-- React Icons
-
-## Backend
-
-- Next.js Server Actions
-- Resend
-- GitHub REST API (Octokit)
-- Zod
+- **Frontend:** Next.js 16, React 19, TypeScript, Tailwind CSS 4, `next-intl` (EN/AR), Framer Motion / Motion, GSAP, Lenis, Lucide React, React Icons
+- **Backend & Logic:** Next.js Server Actions, Resend, GitHub REST API (Octokit), Zod
+- **Quality & Testing:** Biome, Playwright, Lighthouse CI
 
 ---
 
@@ -210,16 +197,59 @@ The portfolio includes:
 
 ```
 app/
+ ├── [locale]/
+ │   ├── layout.tsx
+ │   ├── page.tsx
+ │   └── projects/[slug]/
+ └── globals.css
 components/
+ └── layout/
+     ├── header.tsx
+     ├── footer.tsx
+     └── horizontal-scroll.tsx
 constants/
 data/
+i18n/
 lib/
  ├── actions/
  ├── repositories/
- └── services/
+ ├── services/
+ └── validations/
+messages/
+providers/
+ └── theme-provider.tsx
 public/
 types/
 ```
+
+---
+
+# 🧭 Architectural & Design Decisions
+
+Key decisions made while building the new architecture and UI:
+
+1. **Strict Logic / UI Separation**
+   - Data fetching (`lib/repositories/`), domain mapping (`lib/services/`), and form validation/actions (`lib/validations/`, `lib/actions/`) are kept completely independent of UI components so the presentation layer can be replaced without touching GitHub or email logic.
+
+2. **Time-Based Scene System (`data-scene`)**
+   - Instead of a manual theme toggle button, `ThemeProvider` (`providers/theme-provider.tsx`) automatically switches `data-scene` on `document.documentElement` based on the user's local clock (`switch`):
+     - `dusk`: Sunrise (`05:00–06:59`) & Sunset (`17:00–18:59`)
+     - `day`: Daytime (`07:00–16:59`)
+     - `night`: Nighttime (`19:00–04:59`)
+   - Placed in `providers/` (not `lib/services/`) because it manages React Context and browser DOM state, avoiding inline `dangerouslySetInnerHTML` scripts in `layout.tsx`.
+
+3. **Scene Color Palette & Typography (`app/globals.css`, `app/[locale]/layout.tsx`)**
+   - Base tokens (`--color-limestone`, `--color-teal`, `--color-night`, `--color-amber`, `--color-ink`, `--color-white`) map to semantic scene tokens (`--bg-page`, `--text-main`, `--accent`, `--nav-bg`, `--shadow-offset`, etc.) across `:root`, `html[data-scene="dusk"]`, and `html[data-scene="night"]`.
+   - Fonts loaded via `next/font/google` on `<html>`: `Bricolage Grotesque` (`--font-bricolage`), `IBM Plex Sans Arabic` (`--font-arabic`), and `IBM Plex Mono` (`--font-mono`).
+   - Base resets live inside `@layer base` without `!important` to preserve Tailwind v4 utility cascade.
+
+4. **Fixed Shell with Horizontal Bilingual Scrolling (`h-dvh`)**
+   - `<Header />` and `<Footer />` stay fixed at the top and bottom of the viewport (`h-dvh flex-col overflow-hidden`).
+   - The middle `<HorizontalScroll />` container scrolls horizontally across **5 sections** (`hero`, `about`, `skills`, `projects`, `contact`), converting vertical mouse wheel input (`deltaY`) to horizontal scroll and automatically reversing direction for Arabic (`RTL`) vs. English (`LTR`).
+
+5. **Zero-JS Active/Focused Header Indicator**
+   - The brand title is fixed as `Abdelrhman Mohamed`.
+   - Section links use `.minimap-btn` with modern CSS (`scroll-target-group: auto` and `:is(:target-current, :focus-visible)`) to highlight the active/focused section with an amber box (`--color-amber`) and ink text (`--color-ink`) without JavaScript state.
 
 ---
 
