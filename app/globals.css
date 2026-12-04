@@ -1,61 +1,61 @@
 @import "tailwindcss";
 
 :root {
-  --color-limestone: #EDE6D6;
-  --color-teal: #0E6B78;
-  --color-night: #12161C;
-  --color-amber: #D98A2B;
-  --color-ink: #0A0D12;
-  --color-white: #FFFFFF;
+  --color-limestone: #ede6d6;
+  --color-teal: #0e6b78;
+  --color-night: #12161c;
+  --color-amber: #d98a2b;
+  --color-ink: #0a0d12;
+  --color-white: #ffffff;
 
-  --bg-page: #EDE6D6;
-  --text-main: #0A0D12;
-  --text-sub: #12161C;
-  --accent: #0E6B78;
-  --accent-text: #FFFFFF;
-  --surface-float: #FFFFFF;
-  --surface-float-text: #0A0D12;
-  --pill-bg: #12161C;
-  --pill-text: #EDE6D6;
-  --shadow-offset: #0A0D12;
-  --nav-bg: #12161C;
-  --nav-text: #EDE6D6;
-  --input-bg: #FFFFFF;
-  --input-text: #0A0D12;
+  --bg-page: #ede6d6;
+  --text-main: #0a0d12;
+  --text-sub: #12161c;
+  --accent: #0e6b78;
+  --accent-text: #ffffff;
+  --surface-float: #ffffff;
+  --surface-float-text: #0a0d12;
+  --pill-bg: #12161c;
+  --pill-text: #ede6d6;
+  --shadow-offset: #0a0d12;
+  --nav-bg: #12161c;
+  --nav-text: #ede6d6;
+  --input-bg: #ffffff;
+  --input-text: #0a0d12;
 }
 
 html[data-scene="dusk"] {
-  --bg-page: #12161C;
-  --text-main: #FFFFFF;
-  --text-sub: #EDE6D6;
-  --accent: #D98A2B;
-  --accent-text: #0A0D12;
-  --surface-float: #12161C;
-  --surface-float-text: #EDE6D6;
-  --pill-bg: #0A0D12;
-  --pill-text: #EDE6D6;
-  --shadow-offset: #D98A2B;
-  --nav-bg: #0A0D12;
-  --nav-text: #EDE6D6;
-  --input-bg: #0A0D12;
-  --input-text: #FFFFFF;
+  --bg-page: #12161c;
+  --text-main: #ffffff;
+  --text-sub: #ede6d6;
+  --accent: #d98a2b;
+  --accent-text: #0a0d12;
+  --surface-float: #12161c;
+  --surface-float-text: #ede6d6;
+  --pill-bg: #0a0d12;
+  --pill-text: #ede6d6;
+  --shadow-offset: #d98a2b;
+  --nav-bg: #0a0d12;
+  --nav-text: #ede6d6;
+  --input-bg: #0a0d12;
+  --input-text: #ffffff;
 }
 
 html[data-scene="night"] {
-  --bg-page: #12161C;
-  --text-main: #FFFFFF;
-  --text-sub: #EDE6D6;
-  --accent: #D98A2B;
-  --accent-text: #0A0D12;
-  --surface-float: #0A0D12;
-  --surface-float-text: #EDE6D6;
-  --pill-bg: #0A0D12;
-  --pill-text: #EDE6D6;
-  --shadow-offset: #D98A2B;
-  --nav-bg: #0A0D12;
-  --nav-text: #EDE6D6;
-  --input-bg: #0A0D12;
-  --input-text: #FFFFFF;
+  --bg-page: #12161c;
+  --text-main: #ffffff;
+  --text-sub: #ede6d6;
+  --accent: #d98a2b;
+  --accent-text: #0a0d12;
+  --surface-float: #0a0d12;
+  --surface-float-text: #ede6d6;
+  --pill-bg: #0a0d12;
+  --pill-text: #ede6d6;
+  --shadow-offset: #d98a2b;
+  --nav-bg: #0a0d12;
+  --nav-text: #ede6d6;
+  --input-bg: #0a0d12;
+  --input-text: #ffffff;
 }
 
 @theme inline {
@@ -128,4 +128,13 @@ html[data-scene="night"] {
   color: var(--color-ink);
   border-radius: 0;
   outline: none;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }

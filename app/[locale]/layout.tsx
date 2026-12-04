@@ -11,6 +11,7 @@ import "../globals.css";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { routing } from "@/i18n/routing";
+import { ScrollProgressProvider } from "@/providers/scroll-progress-provider";
 import { ThemeProvider } from "@/providers/theme-provider";
 
 const bricolage = Bricolage_Grotesque({
@@ -175,11 +176,13 @@ export default async function LocaleLayout({
       <body className="h-dvh w-full overflow-hidden">
         <ThemeProvider>
           <NextIntlClientProvider>
-            <div className="flex h-full w-full flex-col overflow-hidden">
-              <Header />
-              <div className="flex-1 min-h-0 w-full">{children}</div>
-              <Footer />
-            </div>
+            <ScrollProgressProvider>
+              <div className="scroll-timeline-scope flex h-full w-full flex-col overflow-hidden">
+                <Header />
+                <div className="flex-1 min-h-0 w-full">{children}</div>
+                <Footer />
+              </div>
+            </ScrollProgressProvider>
           </NextIntlClientProvider>
         </ThemeProvider>
         <script
