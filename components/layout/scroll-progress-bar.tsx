@@ -16,10 +16,15 @@ export function ScrollProgressBar() {
     () => {
       if (!fillRef.current) return;
 
+      const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+
       gsap.to(fillRef.current, {
         scaleX: progress / 100,
-        duration: 0.4,
-        ease: "power2.out",
+        duration: prefersReducedMotion ? 0 : 0.8,
+        ease: "power3.out",
+        overwrite: "auto",
       });
     },
     { scope: containerRef, dependencies: [progress] },

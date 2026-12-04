@@ -4,12 +4,14 @@ import { useLocale, useTranslations } from "next-intl";
 import { ScrollProgressBar } from "@/components/layout/scroll-progress-bar";
 import { SECTIONS } from "@/constants/sections";
 import { Link, usePathname } from "@/i18n/navigation";
+import { useScrollProgress } from "@/providers/scroll-progress-provider";
 
 export function Header() {
   const t = useTranslations("nav");
   const locale = useLocale();
   const pathname = usePathname();
   const nextLocale = locale === "ar" ? "en" : "ar";
+  const { activeSection, scrollToSection } = useScrollProgress();
 
   return (
     <header className="relative shrink-0 z-50 w-full bg-nav-bg text-nav-text border-b border-current/10">
@@ -29,6 +31,12 @@ export function Header() {
             <a
               key={id}
               href={`#${id}`}
+              aria-current={activeSection === id ? "true" : undefined}
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection(id);
+                window.history.replaceState(null, "", `#${id}`);
+              }}
               className="minimap-btn px-3 py-1.5 text-xs font-extrabold border-0 cursor-pointer bg-transparent text-limestone transition-colors hover:text-accent"
             >
               {t(id)}

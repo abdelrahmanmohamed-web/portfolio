@@ -18,7 +18,7 @@ export default async function Home({
         <section
           key={id}
           id={id}
-          className="flex h-dvh min-w-[100vw] shrink-0 snap-start items-center justify-center overflow-y-auto px-6 md:px-12"
+          className="flex h-dvh min-w-[100vw] shrink-0 items-center justify-center overflow-y-auto px-6 md:px-12"
         >
           <div className="text-center">
             <span className="font-mono text-xs uppercase tracking-widest text-accent">
