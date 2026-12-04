@@ -1,0 +1,20 @@
+pre-commit:
+  piped: true
+  jobs:
+    - name: biome format
+      glob: "*.{js,ts,jsx,tsx,json,css}"
+      run: npx biome format --write --no-errors-on-unmatched --files-ignore-unknown=true {staged_files}
+      stage_fixed: true
+
+    - name: biome write
+      glob: "*.{js,ts,jsx,tsx,json,css}"
+      run: npx biome check --write --no-errors-on-unmatched --files-ignore-unknown=true {staged_files}
+      stage_fixed: true
+
+    - name: biome check
+      glob: "*.{js,ts,jsx,tsx,json,css}"
+      run: npx biome check --no-errors-on-unmatched --files-ignore-unknown=true {staged_files}
+
+    - name: biome lint
+      glob: "*.{js,ts,jsx,tsx,json,css}"
+      run: npx biome lint --no-errors-on-unmatched --files-ignore-unknown=true {staged_files}

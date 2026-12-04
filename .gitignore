@@ -12,6 +12,12 @@
 
 # testing
 /coverage
+/playwright-report/
+/test-results/
+/.lighthouseci/
+
+# local tools
+/graphify-out/
 
 # next.js
 /.next/
