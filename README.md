@@ -45,7 +45,7 @@
 
 # 🛠 Tech Stack
 
-- **Frontend:** Next.js 16, React 19, TypeScript, Tailwind CSS 4, `next-intl` (EN/AR), Framer Motion / Motion, GSAP, Lenis, Lucide React, React Icons
+- **Frontend:** Next.js 16, React 19, TypeScript, Tailwind CSS 4, `next-intl` (EN/AR), Framer Motion, GSAP, Lenis, Lucide React, React Icons
 - **Backend & Logic:** Next.js Server Actions, Resend, GitHub REST API (Octokit), Zod
 - **Quality & Testing:** Biome, Playwright, Lighthouse CI
 
@@ -143,6 +143,16 @@ Shared TypeScript interfaces.
 ```
 types/
 ```
+
+---
+
+## ⚡ Architecture & Performance Decisions
+
+- **Native CSS Scroll Snap over JS `wheel` Hijacking:** Horizontal section navigation uses `scroll-snap-type: x mandatory` (`scroll-behavior: auto`) with `scroll-snap-align: start` instead of non-passive `wheel` event listeners (`{ passive: false }`). This avoids blocking the browser compositor thread, preserves native trackpad inertia and mobile touch gestures, and allows natural vertical scrolling (`overflow-y: auto`) inside each `100dvh` section.
+- **`IntersectionObserver` over `scroll` Event Listeners:** Active section tracking uses `IntersectionObserver` with the horizontal container passed as `root` and `threshold: 0.6`. This avoids continuous scroll-event callbacks and layout thrashing, keeping work off the main thread.
+- **GPU-Composited `transform: scaleX()` Progress Bar:** The section progress bar animates `transform: scaleX()` with `transform-origin: left` instead of mutating `width`, keeping animations on the GPU Composite stage without triggering layout reflow or repaint. It is built with a standard `<div>` carrying `role="progressbar"`, `aria-valuemin={0}`, `aria-valuemax={100}`, and `aria-valuenow` for full accessibility.
+- **`@gsap/react` (`useGSAP`) over `useEffect`:** GSAP animations are scoped with `useGSAP` rather than raw `useEffect` hooks, ensuring automatic tween cleanup in React 19 Strict Mode and preventing memory leaks.
+- **Single Animation Library (Removed `motion`):** Removed the `motion` package to standardize on GSAP (`@gsap/react`), avoiding redundant bundle overhead and cognitive context-switching across multiple animation APIs.
 
 ---
 
@@ -245,7 +255,7 @@ Key decisions made while building the new architecture and UI:
 
 4. **Fixed Shell with Horizontal Bilingual Scrolling (`h-dvh`)**
    - `<Header />` and `<Footer />` stay fixed at the top and bottom of the viewport (`h-dvh flex-col overflow-hidden`).
-   - The middle `<HorizontalScroll />` container scrolls horizontally across **5 sections** (`hero`, `about`, `skills`, `projects`, `contact`), converting vertical mouse wheel input (`deltaY`) to horizontal scroll and automatically reversing direction for Arabic (`RTL`) vs. English (`LTR`).
+   - The middle `<HorizontalScroll />` container scrolls horizontally across **4 sections** (`hero` / Home, `projects`, `skills`, `contact`), converting vertical mouse wheel input (`deltaY`) to horizontal scroll and automatically reversing direction for Arabic (`RTL`) vs. English (`LTR`).
 
 5. **Zero-JS Active/Focused Header Indicator**
    - The brand title is fixed as `Abdelrhman Mohamed`.
