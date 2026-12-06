@@ -4,14 +4,14 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { type ReactNode, useRef } from "react";
 import { SECTION_PROGRESS, type SectionId } from "@/constants/sections";
-import { useScrollProgress } from "@/providers/scroll-progress-provider";
+import { useScrollProgressActions } from "@/providers/scroll-progress-provider";
 
 gsap.registerPlugin(useGSAP);
 
 export function HorizontalScroll({ children }: { children: ReactNode }) {
   const containerRef = useRef<HTMLElement>(null);
   const isProgrammaticScrollRef = useRef(false);
-  const { setActiveSection, registerScroller } = useScrollProgress();
+  const { setActiveSection, registerScroller } = useScrollProgressActions();
 
   const { contextSafe } = useGSAP(
     () => {
@@ -47,6 +47,11 @@ export function HorizontalScroll({ children }: { children: ReactNode }) {
       const unregister = registerScroller((sectionId) => {
         scrollToSection(sectionId);
       });
+
+      const hash = window.location.hash.slice(1);
+      if (hash && hash in SECTION_PROGRESS) {
+        scrollToSection(hash as SectionId);
+      }
 
       return () => {
         unregister();
@@ -102,7 +107,7 @@ export function HorizontalScroll({ children }: { children: ReactNode }) {
   return (
     <main
       ref={containerRef}
-      className="horizontal-scroll-track no-scrollbar flex h-full w-full flex-row overflow-x-auto overflow-y-hidden scroll-auto"
+      className="horizontal-scroll-track no-scrollbar flex flex-1 min-h-0 w-full flex-row overflow-x-auto overflow-y-hidden scroll-auto"
     >
       {children}
     </main>

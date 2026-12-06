@@ -117,6 +117,8 @@ const personJsonLd = {
     "Next.js",
     "TypeScript",
     "JavaScript",
+    "node.js",
+    "express.js",
     "Tailwind CSS",
     "Supabase",
     "HTML",
@@ -150,6 +152,21 @@ const websiteJsonLd = {
   },
 };
 
+const themeInitScript = `
+(() => {
+  const hour = new Date().getHours();
+  const theme =
+    hour >= 5 && hour < 7
+      ? "sunrise"
+      : hour >= 7 && hour < 17
+        ? "day"
+        : hour >= 17 && hour < 19
+          ? "sunset"
+          : "night";
+  document.documentElement.setAttribute("data-theme", theme);
+})();
+`;
+
 export default async function LocaleLayout({
   children,
   params,
@@ -171,15 +188,23 @@ export default async function LocaleLayout({
       dir={locale === "ar" ? "rtl" : "ltr"}
       data-theme="day"
       suppressHydrationWarning
-      className={`${bricolage.variable} ${ibmPlexArabic.variable} ${ibmPlexMono.variable} h-full antialiased`}
+      className={`${bricolage.variable} ${ibmPlexArabic.variable} ${ibmPlexMono.variable} antialiased`}
     >
-      <body className="h-dvh w-full overflow-hidden">
+      <head>
+        <script
+          // biome-ignore lint/security/noDangerouslySetInnerHtml: Prevent theme FOUC before first paint
+          dangerouslySetInnerHTML={{ __html: themeInitScript }}
+        />
+      </head>
+      <body className="min-h-svh w-full">
         <ThemeProvider>
           <NextIntlClientProvider>
             <ScrollProgressProvider>
-              <div className="scroll-timeline-scope flex h-full w-full flex-col overflow-hidden">
+              <div className="scroll-timeline-scope flex min-h-svh w-full flex-col">
                 <Header />
-                <div className="flex-1 min-h-0 w-full">{children}</div>
+                <div className="flex flex-1 min-h-0 w-full flex-col">
+                  {children}
+                </div>
                 <Footer />
               </div>
             </ScrollProgressProvider>

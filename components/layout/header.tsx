@@ -1,6 +1,7 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
+import { MobileMenu } from "@/components/layout/mobile-menu";
 import { ScrollProgressBar } from "@/components/layout/scroll-progress-bar";
 import { SECTIONS } from "@/constants/sections";
 import { Link, usePathname } from "@/i18n/navigation";
@@ -28,29 +29,36 @@ export function Header() {
           className="nav-section-group hidden md:flex items-center gap-4"
         >
           {SECTIONS.map((id) => (
-            <a
+            <Link
               key={id}
-              href={`#${id}`}
-              aria-current={activeSection === id ? "true" : undefined}
+              href={`/#${id}`}
+              aria-current={
+                pathname === "/" && activeSection === id ? "true" : undefined
+              }
               onClick={(e) => {
-                e.preventDefault();
-                scrollToSection(id);
-                window.history.replaceState(null, "", `#${id}`);
+                if (pathname === "/") {
+                  e.preventDefault();
+                  scrollToSection(id);
+                  window.history.replaceState(null, "", `#${id}`);
+                }
               }}
               className="minimap-btn px-3 py-1.5 text-xs font-extrabold border-0 cursor-pointer bg-transparent text-limestone transition-colors hover:text-accent"
             >
               {t(id)}
-            </a>
+            </Link>
           ))}
         </nav>
 
-        <Link
-          href={pathname}
-          locale={nextLocale}
-          className="rounded-full border border-current/20 px-3 py-1 text-xs font-semibold uppercase tracking-wider hover:border-accent hover:text-accent transition-colors"
-        >
-          {nextLocale === "ar" ? "العربية" : "EN"}
-        </Link>
+        <div className="flex items-center gap-2">
+          <Link
+            href={pathname}
+            locale={nextLocale}
+            className="rounded-full border border-current/20 px-3 py-1 text-xs font-semibold uppercase tracking-wider hover:border-accent hover:text-accent transition-colors"
+          >
+            {nextLocale === "ar" ? "العربية" : "EN"}
+          </Link>
+          <MobileMenu />
+        </div>
       </div>
       <ScrollProgressBar />
     </header>
