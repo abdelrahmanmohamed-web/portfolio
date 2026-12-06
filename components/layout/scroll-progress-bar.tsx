@@ -2,12 +2,14 @@
 
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
+import { useLocale } from "next-intl";
 import { useRef } from "react";
 import { useScrollProgress } from "@/providers/scroll-progress-provider";
 
 gsap.registerPlugin(useGSAP);
 
 export function ScrollProgressBar() {
+  const locale = useLocale();
   const { progress } = useScrollProgress();
   const containerRef = useRef<HTMLDivElement>(null);
   const fillRef = useRef<HTMLDivElement>(null);
@@ -38,12 +40,13 @@ export function ScrollProgressBar() {
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={progress}
-      className="absolute inset-x-5 bottom-1.5 mx-[10px] h-[4px] overflow-hidden bg-current/10"
+      className="absolute inset-x-5 bottom-1.5 mx-2.5 h-1 overflow-hidden bg-current/10"
     >
       <div
         ref={fillRef}
-        className="h-full w-full origin-left scale-x-0 bg-amber"
-        style={{ transformOrigin: "left" }}
+        className={`h-full w-full scale-x-0 bg-amber ${
+          locale === "ar" ? "origin-right" : "origin-left"
+        }`}
       />
     </div>
   );

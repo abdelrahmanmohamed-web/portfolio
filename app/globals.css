@@ -196,23 +196,16 @@ html[data-theme="night"] {
   *,
   *::before,
   *::after {
-    box-sizing: border-box;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }
 
   html,
   body {
-    margin: 0;
-    padding: 0;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
     background-color: var(--bg-page);
     background-image: var(--sky-gradient);
     color: var(--text-main);
     font-family: var(--font-sans);
-    -webkit-font-smoothing: antialiased;
   }
 }
 
