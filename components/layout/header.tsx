@@ -4,7 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { MobileMenu } from "@/components/layout/mobile-menu";
 import { ScrollProgressBar } from "@/components/layout/scroll-progress-bar";
 import { SECTIONS } from "@/constants/sections";
-import { Link, usePathname } from "@/i18n/navigation";
+import { getPathname, Link, usePathname } from "@/i18n/navigation";
 import { useScrollProgress } from "@/providers/scroll-progress-provider";
 
 export function Header() {
@@ -50,13 +50,12 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Link
-            href={pathname}
-            locale={nextLocale}
+          <a
+            href={getPathname({ href: pathname, locale: nextLocale })}
             className="rounded-full border border-current/20 px-3 py-1 text-xs font-semibold uppercase tracking-wider hover:border-accent hover:text-accent transition-colors"
           >
             {nextLocale === "ar" ? "العربية" : "EN"}
-          </Link>
+          </a>
           <MobileMenu />
         </div>
       </div>

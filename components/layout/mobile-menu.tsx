@@ -115,7 +115,6 @@ export function MobileMenu() {
         ref={drawerRef}
         id="mobile-nav"
         aria-label="Mobile"
-        aria-hidden={!isOpen}
         inert={!isOpen}
         className="invisible opacity-0 fixed inset-x-0 top-16 bottom-0 z-40 flex flex-col justify-center gap-3 bg-nav-bg px-6 text-nav-text"
       >
