@@ -11,6 +11,7 @@ gsap.registerPlugin(useGSAP);
 export function HorizontalScroll({ children }: { children: ReactNode }) {
   const containerRef = useRef<HTMLElement>(null);
   const isProgrammaticScrollRef = useRef(false);
+  const targetScrollRef = useRef<number | null>(null);
   const { setActiveSection, registerScroller } = useScrollProgressActions();
 
   const { contextSafe } = useGSAP(
@@ -20,6 +21,11 @@ export function HorizontalScroll({ children }: { children: ReactNode }) {
 
       const sections = container.querySelectorAll<HTMLElement>("section[id]");
       if (sections.length === 0) return;
+
+      const isRtl = getComputedStyle(container).direction === "rtl";
+      const reducedMotionQuery = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      );
 
       const observer = new IntersectionObserver(
         (entries) => {
@@ -44,6 +50,74 @@ export function HorizontalScroll({ children }: { children: ReactNode }) {
         observer.observe(section);
       }
 
+      const resetTarget = () => {
+        if (targetScrollRef.current !== null) {
+          gsap.killTweensOf(container);
+          targetScrollRef.current = null;
+        }
+      };
+
+      const handleWheel = (e: WheelEvent) => {
+        if (e.ctrlKey) return;
+
+        if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) {
+          resetTarget();
+          return;
+        }
+
+        const maxScroll = container.scrollWidth - container.clientWidth;
+        if (maxScroll <= 0) return;
+
+        if (isProgrammaticScrollRef.current) {
+          gsap.killTweensOf(container);
+          isProgrammaticScrollRef.current = false;
+          targetScrollRef.current = null;
+        }
+
+        e.preventDefault();
+
+        const deltaUnit =
+          e.deltaMode === WheelEvent.DOM_DELTA_LINE
+            ? 40
+            : e.deltaMode === WheelEvent.DOM_DELTA_PAGE
+              ? container.clientHeight
+              : 1;
+        const delta = e.deltaY * deltaUnit * (isRtl ? -1 : 1);
+        const minScroll = isRtl ? -maxScroll : 0;
+        const maxBound = isRtl ? 0 : maxScroll;
+
+        if (reducedMotionQuery.matches) {
+          gsap.killTweensOf(container);
+          targetScrollRef.current = null;
+          container.scrollLeft = Math.max(
+            minScroll,
+            Math.min(maxBound, container.scrollLeft + delta),
+          );
+          return;
+        }
+
+        const currentTarget = targetScrollRef.current ?? container.scrollLeft;
+        const nextTarget = Math.max(
+          minScroll,
+          Math.min(maxBound, currentTarget + delta),
+        );
+        targetScrollRef.current = nextTarget;
+
+        gsap.to(container, {
+          scrollLeft: nextTarget,
+          duration: 0.35,
+          ease: "power2.out",
+          overwrite: "auto",
+          onComplete: () => {
+            targetScrollRef.current = null;
+          },
+        });
+      };
+
+      container.addEventListener("wheel", handleWheel, { passive: false });
+      container.addEventListener("touchstart", resetTarget, { passive: true });
+      container.addEventListener("pointerdown", resetTarget, { passive: true });
+
       const unregister = registerScroller((sectionId) => {
         scrollToSection(sectionId);
       });
@@ -54,6 +128,9 @@ export function HorizontalScroll({ children }: { children: ReactNode }) {
       }
 
       return () => {
+        container.removeEventListener("wheel", handleWheel);
+        container.removeEventListener("touchstart", resetTarget);
+        container.removeEventListener("pointerdown", resetTarget);
         unregister();
         observer.disconnect();
       };
@@ -74,12 +151,16 @@ export function HorizontalScroll({ children }: { children: ReactNode }) {
       "(prefers-reduced-motion: reduce)",
     ).matches;
 
-    const targetScroll =
-      container.scrollLeft +
-      (target.getBoundingClientRect().left -
-        container.getBoundingClientRect().left);
+    const isRtl = getComputedStyle(container).direction === "rtl";
+    const targetRect = target.getBoundingClientRect();
+    const containerRect = container.getBoundingClientRect();
+    const offset = isRtl
+      ? targetRect.right - containerRect.right
+      : targetRect.left - containerRect.left;
+    const targetScroll = container.scrollLeft + offset;
 
     setActiveSection(sectionId);
+    targetScrollRef.current = null;
 
     if (prefersReducedMotion) {
       gsap.killTweensOf(container);
