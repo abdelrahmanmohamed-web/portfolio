@@ -2,22 +2,25 @@
 
 import { createContext, useContext, useEffect, useState } from "react";
 
-export type Theme = "day" | "dusk" | "night";
+export type Theme = "sunrise" | "day" | "sunset" | "night";
 
 const ThemeContext = createContext<Theme>("day");
 
 /**
  * Resolves the theme based on the user's local hour (0-23):
- * - Sunrise (05:00 - 06:59) & Sunset (17:00 - 18:59) -> "dusk"
+ * - Sunrise (05:00 - 06:59) -> "sunrise"
  * - Daytime (07:00 - 16:59) -> "day"
+ * - Sunset (17:00 - 18:59) -> "sunset"
  * - Night (19:00 - 04:59) -> "night"
  */
 export function getThemeByHour(hour: number): Theme {
   switch (true) {
-    case (hour >= 5 && hour < 7) || (hour >= 17 && hour < 19):
-      return "dusk";
+    case hour >= 5 && hour < 7:
+      return "sunrise";
     case hour >= 7 && hour < 17:
       return "day";
+    case hour >= 17 && hour < 19:
+      return "sunset";
     default:
       return "night";
   }
@@ -30,7 +33,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     const syncTheme = () => {
       const nextTheme = getThemeByHour(new Date().getHours());
       setTheme(nextTheme);
-      document.documentElement.setAttribute("data-scene", nextTheme);
+      document.documentElement.setAttribute("data-theme", nextTheme);
     };
 
     syncTheme();

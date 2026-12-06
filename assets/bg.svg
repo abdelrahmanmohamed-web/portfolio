@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4000 400" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <linearGradient id="warm-horizon" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="var(--color-amber, #E8832A)" stop-opacity="0.28" />
+      <stop offset="45%" stop-color="var(--color-amber, #F5A623)" stop-opacity="0.1" />
+      <stop offset="100%" stop-color="var(--color-amber, #F5A623)" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="planetarium-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="var(--planetarium-start, #3B5998)" />
+      <stop offset="100%" stop-color="var(--planetarium-end, #0A0D12)" />
+    </linearGradient>
+    <filter id="light-glow" filterUnits="userSpaceOnUse" x="0" y="0" width="4000" height="400">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="3.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <filter id="citadel-boost-glow" filterUnits="userSpaceOnUse" x="3000" y="0" width="1000" height="400">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur1" />
+      <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur1" />
+        <feMergeNode in="blur2" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <radialGradient id="lamp-halo">
+      <stop offset="0%" stop-color="var(--color-amber-glow, var(--color-amber, #FFB347))" stop-opacity="0.6" />
+      <stop offset="55%" stop-color="var(--color-amber, #E8832A)" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="var(--color-amber, #E8832A)" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect id="warm-horizon-layer" x="0" y="0" width="4000" height="400" fill="url(#warm-horizon)" />
+
+  <g id="mid-structures" fill="var(--color-ink, #0A0D12)">
+    <g id="zone-library">
+      <path d="M0 400 V255 L455 92 L545 128 V245 H615 V355 H0 Z" />
+      <path d="M0 400 V352 H290 V340 H470 V352 H625 V362 H1000 V400 Z" />
+      <circle id="planetarium-globe" cx="745" cy="232" r="86" fill="url(#planetarium-grad)" />
+      <path d="M645 400 L672 308 H818 L845 400 Z" />
+      <rect x="615" y="346" width="260" height="16" />
+    </g>
+
+    <g id="zone-corniche">
+      <path d="M1000 400 V348 H2000 V400 Z" />
+      <rect x="1082" y="332" width="36" height="16" />
+      <path d="M1094 332 L1097.5 318 V266 L1094.5 262 H1105.5 L1102.5 266 V318 L1106 332 Z" />
+      <circle cx="1100" cy="254" r="8" />
+      <rect x="1242" y="332" width="36" height="16" />
+      <path d="M1254 332 L1257.5 318 V266 L1254.5 262 H1265.5 L1262.5 266 V318 L1266 332 Z" />
+      <circle cx="1260" cy="254" r="8" />
+      <rect x="1402" y="332" width="36" height="16" />
+      <path d="M1414 332 L1417.5 318 V266 L1414.5 262 H1425.5 L1422.5 266 V318 L1426 332 Z" />
+      <circle cx="1420" cy="254" r="8" />
+      <rect x="1562" y="332" width="36" height="16" />
+      <path d="M1574 332 L1577.5 318 V266 L1574.5 262 H1585.5 L1582.5 266 V318 L1586 332 Z" />
+      <circle cx="1580" cy="254" r="8" />
+      <rect x="1722" y="332" width="36" height="16" />
+      <path d="M1734 332 L1737.5 318 V266 L1734.5 262 H1745.5 L1742.5 266 V318 L1746 332 Z" />
+      <circle cx="1740" cy="254" r="8" />
+      <rect x="1882" y="332" width="36" height="16" />
+      <path d="M1894 332 L1897.5 318 V266 L1894.5 262 H1905.5 L1902.5 266 V318 L1906 332 Z" />
+      <circle cx="1900" cy="254" r="8" />
+    </g>
+
+    <g id="zone-stanley">
+      <path fill-rule="evenodd" d="M2000 400 V268 H2110 V140 H2102 V128 H2118 V100 H2126 Q2132 72 2162 66 V50 H2168 V66 Q2198 72 2204 100 H2212 V128 H2228 V140 H2220 V248 H2780 V140 H2772 V128 H2788 V100 H2796 Q2802 72 2832 66 V50 H2838 V66 Q2868 72 2874 100 H2882 V128 H2898 V140 H2890 V268 H3000 V400 H2759 V335 A55 55 0 0 0 2649 335 V400 H2623 V335 A55 55 0 0 0 2513 335 V400 H2487 V335 A55 55 0 0 0 2377 335 V400 H2351 V335 A55 55 0 0 0 2241 335 V400 Z M2148 206 V164 A17 17 0 0 1 2182 164 V206 Z M2818 206 V164 A17 17 0 0 1 2852 164 V206 Z" />
+    </g>
+
+    <g id="zone-citadel">
+      <path d="M3000 400 V348 H3030 L3080 260 V180 H3112 V196 H3134 V180 H3166 V196 H3188 V180 H3220 V240 H3234 V226 H3258 V240 H3272 V226 H3296 V240 H3310 V108 H3300 V70 H3348 V92 H3388 V70 H3436 V92 H3476 V70 H3524 V92 H3564 V70 H3612 V92 H3652 V70 H3700 V108 H3690 V240 H3704 V226 H3728 V240 H3742 V226 H3766 V240 H3780 V180 H3812 V196 H3834 V180 H3866 V196 H3888 V180 H3920 V260 L3970 348 H4000 V400 Z" />
+    </g>
+  </g>
+
+  <g id="night-lights" fill="var(--color-amber, #F5A623)">
+    <g id="library-lights" filter="url(#light-glow)">
+      <rect x="210" y="218" width="14" height="4" />
+      <rect x="242" y="206" width="14" height="4" />
+      <rect x="274" y="194" width="14" height="4" />
+      <rect x="418" y="156" width="6" height="14" />
+      <rect x="442" y="156" width="6" height="14" />
+      <rect x="488" y="268" width="10" height="6" />
+    </g>
+
+    <g id="lamp-pair-1">
+      <circle cx="1100" cy="254" r="30" fill="url(#lamp-halo)" />
+      <circle cx="1260" cy="254" r="30" fill="url(#lamp-halo)" />
+      <g filter="url(#light-glow)">
+        <circle cx="1100" cy="254" r="6" />
+        <circle cx="1260" cy="254" r="6" />
+      </g>
+    </g>
+
+    <g id="lamp-pair-2">
+      <circle cx="1420" cy="254" r="30" fill="url(#lamp-halo)" />
+      <circle cx="1580" cy="254" r="30" fill="url(#lamp-halo)" />
+      <g filter="url(#light-glow)">
+        <circle cx="1420" cy="254" r="6" />
+        <circle cx="1580" cy="254" r="6" />
+      </g>
+    </g>
+
+    <g id="lamp-pair-3">
+      <circle cx="1740" cy="254" r="30" fill="url(#lamp-halo)" />
+      <circle cx="1900" cy="254" r="30" fill="url(#lamp-halo)" />
+      <g filter="url(#light-glow)">
+        <circle cx="1740" cy="254" r="6" />
+        <circle cx="1900" cy="254" r="6" />
+      </g>
+    </g>
+
+    <g id="stanley-lights" filter="url(#light-glow)">
+      <rect x="2161" y="232" width="8" height="14" />
+      <rect x="2161" y="274" width="8" height="14" />
+      <rect x="2161" y="316" width="8" height="14" />
+      <rect x="2831" y="232" width="8" height="14" />
+      <rect x="2831" y="274" width="8" height="14" />
+      <rect x="2831" y="316" width="8" height="14" />
+    </g>
+
+    <g id="citadel-lights" filter="url(#light-glow)">
+      <rect x="3128" y="232" width="6" height="24" />
+      <rect x="3166" y="232" width="6" height="24" />
+      <rect x="3147" y="294" width="6" height="22" />
+      <rect x="3370" y="138" width="8" height="32" />
+      <rect x="3450" y="138" width="8" height="32" />
+      <rect x="3542" y="138" width="8" height="32" />
+      <rect x="3622" y="138" width="8" height="32" />
+      <rect x="3402" y="218" width="8" height="28" />
+      <rect x="3496" y="218" width="8" height="28" />
+      <rect x="3590" y="218" width="8" height="28" />
+      <path d="M3472 365 V318 A28 28 0 0 1 3528 318 V365 Z" />
+      <rect x="3828" y="232" width="6" height="24" />
+      <rect x="3866" y="232" width="6" height="24" />
+      <rect x="3847" y="294" width="6" height="22" />
+    </g>
+  </g>
+</svg>

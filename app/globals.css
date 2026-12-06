@@ -1,61 +1,151 @@
 @import "tailwindcss";
 
-:root {
+:root,
+html[data-theme="day"] {
   --color-limestone: #ede6d6;
   --color-teal: #0e6b78;
   --color-night: #12161c;
-  --color-amber: #d98a2b;
-  --color-ink: #0a0d12;
   --color-white: #ffffff;
 
-  --bg-page: #ede6d6;
-  --text-main: #0a0d12;
-  --text-sub: #12161c;
-  --accent: #0e6b78;
+  --sky-gradient: linear-gradient(
+    180deg,
+    #c4d4df 0%,
+    #dce4e8 58%,
+    #ede9df 100%
+  );
+  --color-ink: #18242e;
+  --color-amber: #c47a34;
+  --color-amber-glow: #c47a34;
+  --color-accent: #1b4d66;
+  --planetarium-start: #4a6678;
+  --planetarium-end: #18242e;
+
+  --surface-card: rgba(247, 245, 240, 0.8);
+  --border-subtle: rgba(24, 36, 46, 0.14);
+  --text-primary: #141e26;
+  --text-muted: #4e5d68;
+
+  --bg-page: #ede9df;
+  --text-main: var(--text-primary);
+  --text-sub: var(--text-muted);
+  --accent: var(--color-accent);
   --accent-text: #ffffff;
-  --surface-float: #ffffff;
-  --surface-float-text: #0a0d12;
-  --pill-bg: #12161c;
-  --pill-text: #ede6d6;
-  --shadow-offset: #0a0d12;
-  --nav-bg: #12161c;
-  --nav-text: #ede6d6;
-  --input-bg: #ffffff;
-  --input-text: #0a0d12;
+  --surface-float: var(--surface-card);
+  --surface-float-text: var(--text-primary);
+  --pill-bg: var(--color-ink);
+  --pill-text: #f7f5f0;
+  --shadow-offset: var(--color-ink);
+  --nav-bg: var(--color-ink);
+  --nav-text: #ede9df;
+  --input-bg: var(--surface-card);
+  --input-text: var(--text-primary);
 }
 
-html[data-scene="dusk"] {
-  --bg-page: #12161c;
-  --text-main: #ffffff;
-  --text-sub: #ede6d6;
-  --accent: #d98a2b;
-  --accent-text: #0a0d12;
-  --surface-float: #12161c;
-  --surface-float-text: #ede6d6;
-  --pill-bg: #0a0d12;
-  --pill-text: #ede6d6;
-  --shadow-offset: #d98a2b;
-  --nav-bg: #0a0d12;
-  --nav-text: #ede6d6;
-  --input-bg: #0a0d12;
-  --input-text: #ffffff;
+html[data-theme="sunrise"] {
+  --sky-gradient: linear-gradient(
+    180deg,
+    #5a6e82 0%,
+    #99a9b5 42%,
+    #dfc5b0 78%,
+    #e6b187 100%
+  );
+  --color-ink: #1c232b;
+  --color-amber: #d98245;
+  --color-amber-glow: #d98245;
+  --color-accent: #a84e24;
+  --planetarium-start: #7d8e9c;
+  --planetarium-end: #1c232b;
+
+  --surface-card: rgba(246, 241, 236, 0.76);
+  --border-subtle: rgba(28, 35, 43, 0.15);
+  --text-primary: #171e26;
+  --text-muted: #4a5560;
+
+  --bg-page: #e6b187;
+  --text-main: var(--text-primary);
+  --text-sub: var(--text-muted);
+  --accent: var(--color-accent);
+  --accent-text: #ffffff;
+  --surface-float: var(--surface-card);
+  --surface-float-text: var(--text-primary);
+  --pill-bg: var(--color-ink);
+  --pill-text: #f6f1ec;
+  --shadow-offset: var(--color-ink);
+  --nav-bg: var(--color-ink);
+  --nav-text: #f6f1ec;
+  --input-bg: var(--surface-card);
+  --input-text: var(--text-primary);
 }
 
-html[data-scene="night"] {
-  --bg-page: #12161c;
-  --text-main: #ffffff;
-  --text-sub: #ede6d6;
-  --accent: #d98a2b;
-  --accent-text: #0a0d12;
-  --surface-float: #0a0d12;
-  --surface-float-text: #ede6d6;
-  --pill-bg: #0a0d12;
-  --pill-text: #ede6d6;
-  --shadow-offset: #d98a2b;
-  --nav-bg: #0a0d12;
-  --nav-text: #ede6d6;
-  --input-bg: #0a0d12;
-  --input-text: #ffffff;
+html[data-theme="sunset"] {
+  --sky-gradient: linear-gradient(
+    180deg,
+    #1b2a3d 0%,
+    #484e5c 42%,
+    #a66844 78%,
+    #d99b5e 100%
+  );
+  --color-ink: #141216;
+  --color-amber: #e89b3c;
+  --color-amber-glow: #e89b3c;
+  --color-accent: #e89b3c;
+  --planetarium-start: #6e5548;
+  --planetarium-end: #141216;
+
+  --surface-card: rgba(24, 26, 34, 0.74);
+  --border-subtle: rgba(232, 155, 60, 0.22);
+  --text-primary: #f4efea;
+  --text-muted: #b8b0a8;
+
+  --bg-page: #1b2a3d;
+  --text-main: var(--text-primary);
+  --text-sub: var(--text-muted);
+  --accent: var(--color-accent);
+  --accent-text: #141216;
+  --surface-float: var(--surface-card);
+  --surface-float-text: var(--text-primary);
+  --pill-bg: var(--color-ink);
+  --pill-text: #f4efea;
+  --shadow-offset: var(--color-amber);
+  --nav-bg: var(--color-ink);
+  --nav-text: #f4efea;
+  --input-bg: var(--surface-card);
+  --input-text: var(--text-primary);
+}
+
+html[data-theme="night"] {
+  --sky-gradient: linear-gradient(
+    180deg,
+    #050814 0%,
+    #0d1630 50%,
+    #19284c 100%
+  );
+  --color-ink: #070b14;
+  --color-amber: #f5a623;
+  --color-amber-glow: #ffb347;
+  --color-accent: #f5a623;
+  --planetarium-start: #2c4a7a;
+  --planetarium-end: #0a1124;
+
+  --surface-card: rgba(13, 22, 48, 0.72);
+  --border-subtle: rgba(245, 166, 35, 0.18);
+  --text-primary: #f1f5f9;
+  --text-muted: #94a3b8;
+
+  --bg-page: #050814;
+  --text-main: var(--text-primary);
+  --text-sub: var(--text-muted);
+  --accent: var(--color-accent);
+  --accent-text: #070b14;
+  --surface-float: var(--surface-card);
+  --surface-float-text: var(--text-primary);
+  --pill-bg: var(--color-ink);
+  --pill-text: #f1f5f9;
+  --shadow-offset: var(--color-amber);
+  --nav-bg: var(--color-ink);
+  --nav-text: #f1f5f9;
+  --input-bg: var(--surface-card);
+  --input-text: var(--text-primary);
 }
 
 @theme inline {
@@ -63,7 +153,13 @@ html[data-scene="night"] {
   --color-teal: var(--color-teal);
   --color-night: var(--color-night);
   --color-amber: var(--color-amber);
+  --color-amber-glow: var(--color-amber-glow);
   --color-ink: var(--color-ink);
+
+  --color-surface-card: var(--surface-card);
+  --color-border-subtle: var(--border-subtle);
+  --color-text-primary: var(--text-primary);
+  --color-text-muted: var(--text-muted);
 
   --color-bg-page: var(--bg-page);
   --color-text-main: var(--text-main);
@@ -113,6 +209,7 @@ html[data-scene="night"] {
     height: 100%;
     overflow: hidden;
     background-color: var(--bg-page);
+    background-image: var(--sky-gradient);
     color: var(--text-main);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;

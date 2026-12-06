@@ -169,7 +169,7 @@ export default async function LocaleLayout({
     <html
       lang={locale}
       dir={locale === "ar" ? "rtl" : "ltr"}
-      data-scene="day"
+      data-theme="day"
       suppressHydrationWarning
       className={`${bricolage.variable} ${ibmPlexArabic.variable} ${ibmPlexMono.variable} h-full antialiased`}
     >
