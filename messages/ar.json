@@ -1,9 +1,8 @@
 {
   "nav": {
-    "hero": "الرئيسية",
     "about": "عني",
-    "skills": "المهارات",
     "projects": "المشاريع",
+    "tech-stack": "التقنيات",
     "contact": "تواصل معي"
   },
   "footer": {

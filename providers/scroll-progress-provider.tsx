@@ -29,8 +29,8 @@ interface ScrollProgressContextValue
     ScrollProgressActionsValue {}
 
 const ScrollProgressStateContext = createContext<ScrollProgressStateValue>({
-  activeSection: "hero",
-  progress: SECTION_PROGRESS.hero,
+  activeSection: "about",
+  progress: SECTION_PROGRESS.about,
 });
 
 const ScrollProgressActionsContext = createContext<ScrollProgressActionsValue>({
@@ -40,7 +40,7 @@ const ScrollProgressActionsContext = createContext<ScrollProgressActionsValue>({
 });
 
 export function ScrollProgressProvider({ children }: { children: ReactNode }) {
-  const [activeSection, setActiveSectionState] = useState<SectionId>("hero");
+  const [activeSection, setActiveSectionState] = useState<SectionId>("about");
   const scrollerRef = useRef<ScrollerFn | null>(null);
 
   const setActiveSection = useCallback((section: SectionId) => {

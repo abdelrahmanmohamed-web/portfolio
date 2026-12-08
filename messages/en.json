@@ -1,9 +1,8 @@
 {
   "nav": {
-    "hero": "Home",
     "about": "About",
-    "skills": "Skills",
     "projects": "Projects",
+    "tech-stack": "Tech Stack",
     "contact": "Contact"
   },
   "footer": {
