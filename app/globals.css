@@ -469,6 +469,14 @@ html[data-theme="night"]
     opacity: 1;
     filter: drop-shadow(0 0 8px var(--color-amber-glow)) brightness(1.35);
   }
+
+  .horizontal-scroll-track:has(
+      [data-citadel-trigger="true"]:is(:hover, :focus-visible)
+    )
+    #citadel-lights {
+    opacity: 1;
+    filter: drop-shadow(0 0 10px var(--color-amber-glow)) brightness(1.4);
+  }
 }
 
 @media (max-width: 767px) {
@@ -476,6 +484,14 @@ html[data-theme="night"]
     #lamp-pair-1 {
     opacity: 1;
     filter: drop-shadow(0 0 8px var(--color-amber-glow)) brightness(1.35);
+  }
+
+  .horizontal-scroll-track:has(
+      [data-citadel-trigger="true"]:is(:focus-visible, :active)
+    )
+    #citadel-lights {
+    opacity: 1;
+    filter: drop-shadow(0 0 10px var(--color-amber-glow)) brightness(1.4);
   }
 }
 

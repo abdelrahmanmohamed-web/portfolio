@@ -1,6 +1,7 @@
 import { HorizontalScroll } from "@/components/layout/horizontal-scroll";
 import { SkylineBg } from "@/components/main/skyline-bg";
 import { AboutSection } from "@/components/sections/about-section";
+import { ContactSection } from "@/components/sections/contact-section";
 import { ProjectsSection } from "@/components/sections/projects-section";
 import { TechStackSection } from "@/components/sections/tech-stack-section";
 import { SECTIONS } from "@/constants/sections";
@@ -15,7 +16,7 @@ export async function MainContent() {
         className="absolute bottom-0 inset-s-0 z-0 h-auto select-none rtl:-scale-x-100"
         style={{ width: `${SECTIONS.length * 100}%` }}
       />
-      {SECTIONS.map((id, index) => (
+      {SECTIONS.map((id) => (
         <section
           key={id}
           id={id}
@@ -28,14 +29,7 @@ export async function MainContent() {
           ) : id === "tech-stack" ? (
             <TechStackSection />
           ) : (
-            <div className="text-center">
-              <span className="font-mono text-xs uppercase tracking-widest text-accent">
-                0{index + 1} / 0{SECTIONS.length}
-              </span>
-              <h2 className="mt-2 text-4xl font-extrabold uppercase tracking-tight">
-                {id}
-              </h2>
-            </div>
+            <ContactSection />
           )}
         </section>
       ))}

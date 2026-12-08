@@ -48,11 +48,33 @@
   },
   "contact": {
     "title": "Get In Touch",
-    "subtitle": "I'm currently open to new opportunities, freelance projects, or just chatting about software architecture. Drop a message!",
+    "cardTitle": "Start a conversation",
+    "cardDescription": "Available for full stack product engineering & API architecture.",
+    "preferredBadge": "Preferred",
+    "channels": {
+      "email": {
+        "label": "Email",
+        "value": "dev.abdelrhman.mohammad@gmail.com"
+      },
+      "github": {
+        "label": "GitHub",
+        "value": "github.com/abdelrahmanmohamed-web"
+      },
+      "linkedin": {
+        "label": "LinkedIn",
+        "value": "linkedin.com/in/abdelrhman-mohammad-683632337"
+      },
+      "whatsapp": {
+        "label": "WhatsApp",
+        "value": "+20 1211157554"
+      }
+    },
     "nameLabel": "Name",
-    "emailLabel": "Email Address",
+    "namePlaceholder": "Your name",
+    "emailLabel": "Email",
+    "emailPlaceholder": "you@example.com",
     "messageLabel": "Message",
-    "submit": "Send Message",
-    "sending": "Sending..."
+    "messagePlaceholder": "Tell me about your project, timeline, or idea...",
+    "submit": "Send Message"
   }
 }
