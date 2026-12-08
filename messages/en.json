@@ -26,6 +26,26 @@
     "noDescription": "No summary available for this project.",
     "empty": "No featured projects found yet."
   },
+  "techStack": {
+    "title": "Architecture and stack",
+    "cards": {
+      "frontend": {
+        "title": "Frontend",
+        "description": "Building fast, accessible interfaces with React and Next.js—focused on clean component architecture, type safety, and responsive layouts.",
+        "shortDescription": "Type-safe, responsive interfaces built for speed and clean component architecture."
+      },
+      "backend": {
+        "title": "Backend & Data",
+        "description": "Designing scalable APIs and structured data layers with Node.js and NestJS—prioritizing reliability, security, and maintainable business logic.",
+        "shortDescription": "Scalable APIs, relational data modeling, and resilient server-side architecture."
+      },
+      "tools": {
+        "title": "Tools & Workflow",
+        "description": "Bridging development and production with version control, containerized environments, and automated workflows that keep shipping predictable.",
+        "shortDescription": "Version control, containerization, and CI/CD pipelines for reliable delivery."
+      }
+    }
+  },
   "contact": {
     "title": "Get In Touch",
     "subtitle": "I'm currently open to new opportunities, freelance projects, or just chatting about software architecture. Drop a message!",

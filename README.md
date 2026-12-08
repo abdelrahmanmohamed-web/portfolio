@@ -263,6 +263,15 @@ Key decisions made while building the new architecture and UI:
 
 ---
 
+# 🗺️ Future Updates (Next Version)
+
+- **Dynamic Tech Stack from a Dedicated GitHub Repository:**
+  - Currently, the **Tech Stack** section (`Frontend & UI`, `Tools & Workflow`, `Backend & Data`) is defined statically inside the codebase.
+  - In the next version, the tech stack will be moved to a dedicated GitHub repository containing only a `README.md` file structured in the same category order (`Frontend & UI`, `Tools & Workflow`, `Backend & Data`).
+  - Just like featured projects are fetched dynamically from GitHub, the portfolio will fetch and parse that repository's `README.md` via the GitHub API so the technologies can be updated anytime from GitHub without redeploying or editing application code.
+
+---
+
 # ⚙️ Environment Variables
 
 Create a `.env.local` file.

@@ -2,6 +2,7 @@ import { HorizontalScroll } from "@/components/layout/horizontal-scroll";
 import { SkylineBg } from "@/components/main/skyline-bg";
 import { AboutSection } from "@/components/sections/about-section";
 import { ProjectsSection } from "@/components/sections/projects-section";
+import { TechStackSection } from "@/components/sections/tech-stack-section";
 import { SECTIONS } from "@/constants/sections";
 import getFeaturedProjects from "@/lib/services/github.service";
 
@@ -24,6 +25,8 @@ export async function MainContent() {
             <AboutSection />
           ) : id === "projects" ? (
             <ProjectsSection projects={featuredProjects} />
+          ) : id === "tech-stack" ? (
+            <TechStackSection />
           ) : (
             <div className="text-center">
               <span className="font-mono text-xs uppercase tracking-widest text-accent">
