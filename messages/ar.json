@@ -1,7 +1,7 @@
 {
   "nav": {
     "about": "عني",
-    "projects": "المشاريع",
+    "projects": "الأعمال المختارة",
     "tech-stack": "التقنيات",
     "contact": "تواصل معي"
   },
@@ -15,7 +15,7 @@
     "getInTouch": "تواصل معي"
   },
   "projects": {
-    "title": "أبرز المشاريع",
+    "title": "الأعمال المختارة",
     "viewProject": "عرض المشروع",
     "sourceCode": "الكود المصدري",
     "liveDemo": "معاينة حية",

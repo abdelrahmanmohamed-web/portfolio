@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4000 650" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+  <defs>
+    <linearGradient id="mobile-warm-horizon" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="var(--color-amber, #E8832A)" stop-opacity="0.28" />
+      <stop offset="45%" stop-color="var(--color-amber, #F5A623)" stop-opacity="0.1" />
+      <stop offset="100%" stop-color="var(--color-amber, #F5A623)" stop-opacity="0" />
+    </linearGradient>
+    <filter id="mobile-light-glow" filterUnits="userSpaceOnUse" x="0" y="0" width="4000" height="650">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <filter id="mobile-citadel-boost-glow" filterUnits="userSpaceOnUse" x="3000" y="0" width="1000" height="650">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="9" result="blur1" />
+      <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur1" />
+        <feMergeNode in="blur2" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <radialGradient id="mobile-lamp-halo">
+      <stop offset="0%" stop-color="var(--color-amber, #FFB347)" stop-opacity="0.65" />
+      <stop offset="55%" stop-color="var(--color-amber, #E8832A)" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="var(--color-amber, #E8832A)" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect id="warm-horizon-layer" x="0" y="0" width="4000" height="650" fill="url(#mobile-warm-horizon)" />
+
+  <g id="mid-structures" fill="var(--color-ink, #0A0D12)">
+    <g id="zone-library">
+      <path d="M0 650 V340 L760 90 L865 145 V450 H935 V600 H1000 V650 Z" />
+      <path d="M0 650 V600 H300 V576 H710 V600 H1000 V650 Z" />
+    </g>
+
+    <g id="zone-corniche">
+      <path d="M1000 650 V600 H2000 V650 Z" />
+
+      <rect x="1110" y="564" width="60" height="36" />
+      <path d="M1126 564 L1132 532 V190 Q1132 100 1222 100 L1292 128 L1286 142 L1218 117 Q1150 117 1150 190 V532 L1156 564 Z" />
+      <path d="M1272 132 H1310 L1302 152 H1280 Z" />
+      <circle cx="1291" cy="160" r="12" />
+
+      <rect x="1830" y="564" width="60" height="36" />
+      <path d="M1874 564 L1868 532 V190 Q1868 100 1778 100 L1708 128 L1714 142 L1782 117 Q1850 117 1850 190 V532 L1844 564 Z" />
+      <path d="M1728 132 H1690 L1698 152 H1720 Z" />
+      <circle cx="1709" cy="160" r="12" />
+    </g>
+
+    <g id="zone-stanley">
+      <path fill-rule="evenodd" d="M2000 650 V600 H2018 L2054 415 H2088 V200 H2080 V185 H2100 V135 H2106 Q2116 80 2144 70 V45 H2150 V70 Q2178 80 2188 135 H2194 V185 H2214 V200 H2206 V375 H2794 V200 H2786 V185 H2806 V135 H2812 Q2822 80 2850 70 V45 H2856 V70 Q2884 80 2894 135 H2900 V185 H2920 V200 H2912 V415 H2946 L2982 600 H3000 V650 H2794 V550 A60 60 0 0 0 2674 550 V650 H2644 V550 A60 60 0 0 0 2524 550 V650 H2476 V550 A60 60 0 0 0 2356 550 V650 H2326 V550 A60 60 0 0 0 2206 550 V650 Z M2131 350 V260 A16 16 0 0 1 2163 260 V350 Z M2837 350 V260 A16 16 0 0 1 2869 260 V350 Z" />
+    </g>
+
+    <g id="zone-citadel">
+      <path d="M3000 650 V600 H3025 L3065 475 H3090 V455 H3115 V475 H3140 V455 H3165 V475 H3190 V295 H3182 V245 H3210 V272 H3236 V245 H3264 V272 H3290 V245 H3318 V295 H3310 V385 H3332 V362 H3358 V385 H3380 V140 H3370 V80 H3398 V112 H3428 V80 H3456 V112 H3486 V80 H3514 V112 H3544 V80 H3572 V112 H3602 V80 H3630 V140 H3620 V385 H3642 V362 H3668 V385 H3690 V295 H3682 V245 H3710 V272 H3736 V245 H3764 V272 H3790 V245 H3818 V295 H3810 V475 H3835 V455 H3860 V475 H3885 V455 H3910 V475 H3935 L3975 600 H4000 V650 Z" />
+    </g>
+  </g>
+
+  <g id="night-lights" fill="var(--color-amber, #F5A623)">
+    <g id="library-lights" filter="url(#mobile-light-glow)">
+      <rect x="260" y="310" width="28" height="8" />
+      <rect x="310" y="294" width="28" height="8" />
+      <rect x="360" y="278" width="28" height="8" />
+      <rect x="635" y="220" width="12" height="34" />
+      <rect x="675" y="220" width="12" height="34" />
+      <rect x="780" y="440" width="22" height="10" />
+    </g>
+
+    <g id="lamp-pair-1">
+      <circle cx="1291" cy="162" r="64" fill="url(#mobile-lamp-halo)" />
+      <circle cx="1709" cy="162" r="64" fill="url(#mobile-lamp-halo)" />
+      <g filter="url(#mobile-light-glow)">
+        <circle cx="1291" cy="162" r="10" />
+        <circle cx="1709" cy="162" r="10" />
+      </g>
+    </g>
+
+    <g id="stanley-lights" filter="url(#mobile-light-glow)">
+      <rect x="2141" y="405" width="12" height="30" />
+      <rect x="2141" y="475" width="12" height="30" />
+      <rect x="2141" y="545" width="12" height="30" />
+      <rect x="2847" y="405" width="12" height="30" />
+      <rect x="2847" y="475" width="12" height="30" />
+      <rect x="2847" y="545" width="12" height="30" />
+    </g>
+
+    <g id="citadel-lights" filter="url(#mobile-light-glow)">
+      <rect x="3222" y="350" width="10" height="48" />
+      <rect x="3268" y="350" width="10" height="48" />
+      <rect x="3245" y="450" width="10" height="46" />
+
+      <rect x="3426" y="195" width="12" height="64" />
+      <rect x="3494" y="195" width="12" height="64" />
+      <rect x="3562" y="195" width="12" height="64" />
+      <rect x="3456" y="325" width="12" height="54" />
+      <rect x="3532" y="325" width="12" height="54" />
+      <path d="M3472 612 V520 A28 28 0 0 1 3528 520 V612 Z" />
+
+      <rect x="3722" y="350" width="10" height="48" />
+      <rect x="3768" y="350" width="10" height="48" />
+      <rect x="3745" y="450" width="10" height="46" />
+    </g>
+  </g>
+</svg>

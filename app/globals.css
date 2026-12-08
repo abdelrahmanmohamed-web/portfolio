@@ -386,21 +386,21 @@ html[data-theme="night"] .sky-star[data-twinkle="true"] {
     var(--star-delay, 0s) infinite;
 }
 
-#night-lights {
+:is(#night-lights, #mobile-night-lights) {
   transition: opacity 0.35s ease;
 }
 
-:where(:root:not([data-theme])) #night-lights,
-html[data-theme="day"] #night-lights {
+:where(:root:not([data-theme])) :is(#night-lights, #mobile-night-lights),
+html[data-theme="day"] :is(#night-lights, #mobile-night-lights) {
   opacity: 0;
 }
 
-html[data-theme="sunrise"] #night-lights,
-html[data-theme="sunset"] #night-lights {
+html[data-theme="sunrise"] :is(#night-lights, #mobile-night-lights),
+html[data-theme="sunset"] :is(#night-lights, #mobile-night-lights) {
   opacity: 0.45;
 }
 
-html[data-theme="night"] #night-lights {
+html[data-theme="night"] :is(#night-lights, #mobile-night-lights) {
   opacity: 1;
 }
 
@@ -410,7 +410,7 @@ html[data-theme="night"] #night-lights {
     will-change: auto;
   }
 
-  #night-lights {
+  :is(#night-lights, #mobile-night-lights) {
     transition: none;
   }
 }

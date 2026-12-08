@@ -1,7 +1,7 @@
 {
   "nav": {
     "about": "About",
-    "projects": "Projects",
+    "projects": "Selected Work",
     "tech-stack": "Tech Stack",
     "contact": "Contact"
   },
@@ -15,7 +15,7 @@
     "getInTouch": "Get in touch"
   },
   "projects": {
-    "title": "Featured Projects",
+    "title": "Selected Work",
     "viewProject": "View Project",
     "sourceCode": "Source Code",
     "liveDemo": "Live Demo",

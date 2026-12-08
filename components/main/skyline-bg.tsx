@@ -1,12 +1,26 @@
 import type { CSSProperties } from "react";
-import BgSvg from "@/assets/bg.svg";
+import DesktopBgSvg from "@/assets/bg-desktop.svg";
+import MobileBgSvg from "@/assets/bg-mobile.svg";
 
 export function SkylineBg({
-  className,
+  className = "",
   style,
 }: {
   className?: string;
   style?: CSSProperties;
 }) {
-  return <BgSvg aria-hidden="true" className={className} style={style} />;
+  return (
+    <>
+      <DesktopBgSvg
+        aria-hidden="true"
+        className={`hidden md:block ${className}`}
+        style={style}
+      />
+      <MobileBgSvg
+        aria-hidden="true"
+        className={`block md:hidden ${className}`}
+        style={style}
+      />
+    </>
+  );
 }
