@@ -10,6 +10,7 @@ import { setRequestLocale } from "next-intl/server";
 import "../globals.css";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
+import { SkyStars } from "@/components/layout/sky-stars";
 import { routing } from "@/i18n/routing";
 import { ScrollProgressProvider } from "@/providers/scroll-progress-provider";
 import { ThemeProvider } from "@/providers/theme-provider";
@@ -200,7 +201,8 @@ export default async function LocaleLayout({
         <ThemeProvider>
           <NextIntlClientProvider>
             <ScrollProgressProvider>
-              <div className="scroll-timeline-scope flex min-h-svh w-full flex-col">
+              <SkyStars />
+              <div className="scroll-timeline-scope relative z-10 flex min-h-svh w-full flex-col">
                 <Header />
                 <div className="flex flex-1 min-h-0 w-full flex-col">
                   {children}

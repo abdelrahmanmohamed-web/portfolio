@@ -280,7 +280,7 @@ html[data-theme="night"] {
 }
 
 .scroll-progress-fill {
-  transform: scaleX(var(--progress, 0.2));
+  transform: scaleX(var(--progress, 0.25));
   transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -296,7 +296,7 @@ html[data-theme="night"] {
 
   @keyframes scroll-progress-fill {
     from {
-      transform: scaleX(0.2);
+      transform: scaleX(0.25);
     }
     to {
       transform: scaleX(1);
@@ -309,5 +309,86 @@ html[data-theme="night"] {
     animation-timing-function: linear;
     animation-fill-mode: both;
     animation-timeline: --horizontal-scroll;
+  }
+}
+
+@keyframes star-twinkle-strong {
+  0%,
+  100% {
+    opacity: var(--star-opacity, 0.9);
+    transform: scale(1.15);
+  }
+  50% {
+    opacity: 0.15;
+    transform: scale(0.75);
+  }
+}
+
+@keyframes star-twinkle-soft {
+  0%,
+  100% {
+    opacity: var(--star-opacity, 0.7);
+    transform: scale(1.04);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.92);
+  }
+}
+
+.sky-stars {
+  -webkit-mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
+}
+
+.sky-star {
+  position: absolute;
+  border-radius: 9999px;
+  background-color: var(--star-color, #ffffff);
+  opacity: var(--star-opacity, 0.8);
+}
+
+.sky-star[data-twinkle="true"] {
+  will-change: opacity, transform;
+}
+
+:where(:root:not([data-theme])) .sky-stars,
+html[data-theme="day"] .sky-stars {
+  display: none;
+}
+
+html[data-theme="sunrise"] .sky-stars,
+html[data-theme="sunset"] .sky-stars {
+  opacity: 0.45;
+}
+
+html[data-theme="sunrise"] .sky-star[data-tier="secondary"],
+html[data-theme="sunset"] .sky-star[data-tier="secondary"] {
+  display: none;
+}
+
+html[data-theme="sunrise"] .sky-star[data-twinkle="true"],
+html[data-theme="sunset"] .sky-star[data-twinkle="true"] {
+  animation: star-twinkle-soft var(--star-duration, 4s) ease-in-out
+    var(--star-delay, 0s) infinite;
+}
+
+html[data-theme="night"] .sky-stars {
+  opacity: 1;
+}
+
+html[data-theme="night"] .sky-star {
+  box-shadow: 0 0 6px var(--star-color, rgba(255, 255, 255, 0.65));
+}
+
+html[data-theme="night"] .sky-star[data-twinkle="true"] {
+  animation: star-twinkle-strong var(--star-duration, 3.5s) ease-in-out
+    var(--star-delay, 0s) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky-star[data-twinkle="true"] {
+    animation: none;
+    will-change: auto;
   }
 }
