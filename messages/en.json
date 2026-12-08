@@ -17,10 +17,14 @@
   "projects": {
     "title": "Selected Work",
     "viewProject": "View Project",
+    "caseStudy": "Case Study",
     "sourceCode": "Source Code",
+    "demo": "Demo",
     "liveDemo": "Live Demo",
     "backToProjects": "Back to Projects",
-    "noReadme": "No README available for this project."
+    "noReadme": "No README available for this project.",
+    "noDescription": "No summary available for this project.",
+    "empty": "No featured projects found yet."
   },
   "contact": {
     "title": "Get In Touch",

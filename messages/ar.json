@@ -17,10 +17,14 @@
   "projects": {
     "title": "الأعمال المختارة",
     "viewProject": "عرض المشروع",
+    "caseStudy": "دراسة الحالة",
     "sourceCode": "الكود المصدري",
+    "demo": "معاينة",
     "liveDemo": "معاينة حية",
     "backToProjects": "العودة للمشاريع",
-    "noReadme": "لا يوجد ملف README لهذا المشروع."
+    "noReadme": "لا يوجد ملف README لهذا المشروع.",
+    "noDescription": "لا يوجد ملخص متاح لهذا المشروع.",
+    "empty": "لا توجد مشاريع مميزة حالياً."
   },
   "contact": {
     "title": "تواصل معي",

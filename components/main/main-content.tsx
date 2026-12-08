@@ -1,9 +1,13 @@
 import { HorizontalScroll } from "@/components/layout/horizontal-scroll";
 import { SkylineBg } from "@/components/main/skyline-bg";
 import { AboutSection } from "@/components/sections/about-section";
+import { ProjectsSection } from "@/components/sections/projects-section";
 import { SECTIONS } from "@/constants/sections";
+import getFeaturedProjects from "@/lib/services/github.service";
 
-export function MainContent() {
+export async function MainContent() {
+  const featuredProjects = (await getFeaturedProjects()).slice(0, 3);
+
   return (
     <HorizontalScroll>
       <SkylineBg
@@ -18,6 +22,8 @@ export function MainContent() {
         >
           {id === "about" ? (
             <AboutSection />
+          ) : id === "projects" ? (
+            <ProjectsSection projects={featuredProjects} />
           ) : (
             <div className="text-center">
               <span className="font-mono text-xs uppercase tracking-widest text-accent">
