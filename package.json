@@ -36,6 +36,7 @@
     "@biomejs/biome": "2.6.8",
     "@lhci/cli": "0.16.1",
     "@playwright/test": "1.65.1",
+    "@svgr/webpack": "^8.1.0",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",

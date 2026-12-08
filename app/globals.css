@@ -386,9 +386,31 @@ html[data-theme="night"] .sky-star[data-twinkle="true"] {
     var(--star-delay, 0s) infinite;
 }
 
+#night-lights {
+  transition: opacity 0.35s ease;
+}
+
+:where(:root:not([data-theme])) #night-lights,
+html[data-theme="day"] #night-lights {
+  opacity: 0;
+}
+
+html[data-theme="sunrise"] #night-lights,
+html[data-theme="sunset"] #night-lights {
+  opacity: 0.45;
+}
+
+html[data-theme="night"] #night-lights {
+  opacity: 1;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .sky-star[data-twinkle="true"] {
     animation: none;
     will-change: auto;
+  }
+
+  #night-lights {
+    transition: none;
   }
 }

@@ -8,6 +8,12 @@
   "footer": {
     "copyright": "Abdelrhman Mohamed. All rights reserved."
   },
+  "about": {
+    "name": "HI! i'm Abdelrhman",
+    "bio": "Full-Stack developer focused on building resilient web applications and scalable backend systems. I care about clean architecture, fast interfaces, and writing maintainable code from the database all the way to the browser.",
+    "viewWork": "View selected work",
+    "getInTouch": "Get in touch"
+  },
   "projects": {
     "title": "Featured Projects",
     "viewProject": "View Project",

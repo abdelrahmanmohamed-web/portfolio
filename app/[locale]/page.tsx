@@ -1,6 +1,5 @@
 import { setRequestLocale } from "next-intl/server";
-import { HorizontalScroll } from "@/components/layout/horizontal-scroll";
-import { SECTIONS } from "@/constants/sections";
+import { MainContent } from "@/components/main/main-content";
 
 export const revalidate = 3600;
 
@@ -12,24 +11,5 @@ export default async function Home({
   const { locale } = await params;
   setRequestLocale(locale);
 
-  return (
-    <HorizontalScroll>
-      {SECTIONS.map((id, index) => (
-        <section
-          key={id}
-          id={id}
-          className="flex h-full min-w-full shrink-0 snap-start snap-always items-center justify-center px-6 md:px-12"
-        >
-          <div className="text-center">
-            <span className="font-mono text-xs uppercase tracking-widest text-accent">
-              0{index + 1} / 0{SECTIONS.length}
-            </span>
-            <h2 className="mt-2 text-4xl font-extrabold uppercase tracking-tight">
-              {id}
-            </h2>
-          </div>
-        </section>
-      ))}
-    </HorizontalScroll>
-  );
+  return <MainContent />;
 }
