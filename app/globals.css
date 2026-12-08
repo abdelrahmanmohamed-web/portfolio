@@ -404,6 +404,10 @@ html[data-theme="night"] .sky-star[data-twinkle="true"] {
   filter: drop-shadow(0 0 4px var(--color-amber-glow)) brightness(1);
 }
 
+:where(#night-lights > :is(#lamp-pair-1, #lamp-pair-2, #lamp-pair-3)) {
+  filter: drop-shadow(0 0 0 var(--color-amber-glow)) brightness(1);
+}
+
 :where(:root:not([data-theme]))
   #night-lights
   > :is(
@@ -464,12 +468,18 @@ html[data-theme="night"]
 }
 
 @media (min-width: 768px) {
-  .horizontal-scroll-track:has([data-lamp-pair="1"]:is(:hover, :focus-within))
-    #lamp-pair-1,
-  .horizontal-scroll-track:has([data-lamp-pair="2"]:is(:hover, :focus-within))
-    #lamp-pair-2,
-  .horizontal-scroll-track:has([data-lamp-pair="3"]:is(:hover, :focus-within))
-    #lamp-pair-3 {
+  html
+    .horizontal-scroll-track:has([data-lamp-pair="1"]:is(:hover, :focus-within))
+    #night-lights
+    > #lamp-pair-1,
+  html
+    .horizontal-scroll-track:has([data-lamp-pair="2"]:is(:hover, :focus-within))
+    #night-lights
+    > #lamp-pair-2,
+  html
+    .horizontal-scroll-track:has([data-lamp-pair="3"]:is(:hover, :focus-within))
+    #night-lights
+    > #lamp-pair-3 {
     opacity: 1;
     filter: drop-shadow(0 0 8px var(--color-amber-glow)) brightness(1.35);
   }
@@ -486,8 +496,10 @@ html[data-theme="night"]
 }
 
 @media (max-width: 767px) {
-  .horizontal-scroll-track:has([data-lamp-pair]:is(:focus-within, :active))
-    #lamp-pair-1 {
+  html
+    .horizontal-scroll-track:has([data-lamp-pair]:is(:focus-within, :active))
+    #night-lights
+    > #lamp-pair-1 {
     opacity: 1;
     filter: drop-shadow(0 0 8px var(--color-amber-glow)) brightness(1.35);
   }
