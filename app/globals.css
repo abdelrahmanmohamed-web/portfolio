@@ -278,3 +278,36 @@ html[data-theme="night"] {
     transition-delay: 0s;
   }
 }
+
+.scroll-progress-fill {
+  transform: scaleX(var(--progress, 0.2));
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@supports (animation-timeline: scroll()) {
+  body {
+    timeline-scope: --horizontal-scroll;
+  }
+
+  .horizontal-scroll-track {
+    scroll-timeline-name: --horizontal-scroll;
+    scroll-timeline-axis: inline;
+  }
+
+  @keyframes scroll-progress-fill {
+    from {
+      transform: scaleX(0.2);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  .scroll-progress-fill {
+    transition: none;
+    animation-name: scroll-progress-fill;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: --horizontal-scroll;
+  }
+}
