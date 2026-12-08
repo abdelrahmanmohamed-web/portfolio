@@ -396,8 +396,12 @@ html[data-theme="night"] .sky-star[data-twinkle="true"] {
     #citadel-lights
   ) {
   transition:
-    opacity 0.35s ease,
-    filter 0.35s ease;
+    opacity 0.4s ease,
+    filter 0.4s ease;
+}
+
+:where(#night-lights > #citadel-lights) {
+  filter: drop-shadow(0 0 4px var(--color-amber-glow)) brightness(1);
 }
 
 :where(:root:not([data-theme]))
@@ -470,12 +474,14 @@ html[data-theme="night"]
     filter: drop-shadow(0 0 8px var(--color-amber-glow)) brightness(1.35);
   }
 
-  .horizontal-scroll-track:has(
+  html
+    .horizontal-scroll-track:has(
       [data-citadel-trigger="true"]:is(:hover, :focus-visible)
     )
-    #citadel-lights {
+    #night-lights
+    > #citadel-lights {
     opacity: 1;
-    filter: drop-shadow(0 0 10px var(--color-amber-glow)) brightness(1.4);
+    filter: drop-shadow(0 0 12px var(--color-amber-glow)) brightness(1.45);
   }
 }
 
@@ -486,12 +492,14 @@ html[data-theme="night"]
     filter: drop-shadow(0 0 8px var(--color-amber-glow)) brightness(1.35);
   }
 
-  .horizontal-scroll-track:has(
+  html
+    .horizontal-scroll-track:has(
       [data-citadel-trigger="true"]:is(:focus-visible, :active)
     )
-    #citadel-lights {
+    #night-lights
+    > #citadel-lights {
     opacity: 1;
-    filter: drop-shadow(0 0 10px var(--color-amber-glow)) brightness(1.4);
+    filter: drop-shadow(0 0 12px var(--color-amber-glow)) brightness(1.45);
   }
 }
 
