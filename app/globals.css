@@ -533,3 +533,28 @@ html[data-theme="night"]
     transition: none;
   }
 }
+
+/* Shiki / rehype-pretty-code dual theme support */
+[data-rehype-pretty-code-figure] pre {
+  overflow-x: auto;
+  border-radius: 0.75rem;
+  padding: 1rem 1.25rem;
+  direction: ltr;
+  text-align: left;
+}
+
+:root code[data-theme*=" "],
+:root code[data-theme*=" "] span,
+html[data-theme="day"] code[data-theme*=" "],
+html[data-theme="day"] code[data-theme*=" "] span,
+html[data-theme="sunrise"] code[data-theme*=" "],
+html[data-theme="sunrise"] code[data-theme*=" "] span {
+  color: var(--shiki-light);
+}
+
+html[data-theme="sunset"] code[data-theme*=" "],
+html[data-theme="sunset"] code[data-theme*=" "] span,
+html[data-theme="night"] code[data-theme*=" "],
+html[data-theme="night"] code[data-theme*=" "] span {
+  color: var(--shiki-dark);
+}

@@ -2,11 +2,17 @@
 
 import { useLocale } from "next-intl";
 import type { CSSProperties } from "react";
+import { usePathname } from "@/i18n/navigation";
 import { useScrollProgress } from "@/providers/scroll-progress-provider";
 
 export function ScrollProgressBar() {
   const locale = useLocale();
+  const pathname = usePathname();
   const { progress } = useScrollProgress();
+
+  if (pathname !== "/") {
+    return null;
+  }
 
   return (
     <div
