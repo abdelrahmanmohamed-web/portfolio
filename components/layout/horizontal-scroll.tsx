@@ -245,7 +245,7 @@ export function HorizontalScroll({ children }: { children: ReactNode }) {
   return (
     <main
       ref={containerRef}
-      className="horizontal-scroll-track no-scrollbar relative flex flex-1 min-h-0 w-full snap-x snap-mandatory flex-row overflow-x-auto overflow-y-hidden scroll-auto"
+      className="horizontal-scroll-track no-scrollbar relative flex h-[calc(100dvh-7rem)] max-h-[calc(100dvh-7rem)] flex-1 min-h-0 w-full snap-x snap-mandatory flex-row overflow-x-auto overflow-y-hidden scroll-auto"
     >
       {children}
     </main>

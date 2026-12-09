@@ -13,14 +13,14 @@ export async function MainContent() {
   return (
     <HorizontalScroll>
       <SkylineBg
-        className="absolute bottom-0 inset-s-0 z-0 h-auto select-none rtl:-scale-x-100"
+        className="absolute bottom-0 inset-s-0 z-0 h-auto select-none rtl:-scale-x-100 max-h-svh"
         style={{ width: `${SECTIONS.length * 100}%` }}
       />
       {SECTIONS.map((id) => (
         <section
           key={id}
           id={id}
-          className="relative z-10 flex h-full w-full min-w-full max-w-full shrink-0 snap-start snap-always justify-center items-center px-4 sm:px-8 md:px-14"
+          className="relative z-10 flex h-full w-full min-w-full max-w-full shrink-0 snap-start snap-always items-start justify-center px-4 pt-5 sm:px-8 md:items-center md:px-14 md:pt-0"
         >
           {id === "about" ? (
             <AboutSection />

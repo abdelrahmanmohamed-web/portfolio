@@ -46,10 +46,44 @@ export function ContactSection() {
   const messageError = state?.errors?.message?.[0];
 
   return (
-    <div className="flex h-full w-full max-w-md flex-col items-center justify-center overflow-hidden py-3 pb-12 md:max-w-5xl md:py-6 md:pb-16">
-      <div className="grid w-full grid-cols-1 items-stretch gap-4 md:grid-cols-12 md:gap-6">
-        {/* Left Card: Start a conversation & Contact Channels */}
-        <article className="flex flex-col justify-between rounded-2xl border border-amber bg-surface-card p-5 text-start shadow-lg shadow-black/5 backdrop-blur-md md:col-span-5 md:p-7">
+    <div className="flex h-full w-full max-w-md flex-col items-center justify-start overflow-hidden py-0 pb-4 md:max-w-5xl md:justify-center md:py-6 md:pb-16">
+      <div className="grid w-full grid-cols-1 items-stretch gap-2.5 md:grid-cols-12 md:gap-6">
+        {/* Mobile: Compact Horizontal Icon Bar for Contact Channels */}
+        <nav
+          aria-label={t("title")}
+          className="flex w-full items-center justify-between gap-2 rounded-2xl border border-amber bg-surface-card px-3 py-2 shadow-lg shadow-black/5 backdrop-blur-md md:hidden"
+        >
+          <span className="truncate text-xs font-extrabold tracking-tight text-text-primary">
+            {t("cardTitle")}
+          </span>
+          <ul className="flex shrink-0 items-center gap-1.5">
+            {CONTACT_CHANNELS.map(({ id, href, icon: Icon, preferred }) => (
+              <li key={id} className="relative">
+                <a
+                  href={href}
+                  target={id === "email" ? undefined : "_blank"}
+                  rel={id === "email" ? undefined : "noopener noreferrer"}
+                  aria-label={
+                    preferred
+                      ? `${t(`channels.${id}.label`)} (${t("preferredBadge")})`
+                      : t(`channels.${id}.label`)
+                  }
+                  title={t(`channels.${id}.label`)}
+                  className={
+                    preferred
+                      ? "flex size-9 items-center justify-center rounded-xl bg-accent text-accent-text shadow-xs transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                      : "flex size-9 items-center justify-center rounded-xl border border-border-subtle bg-bg-page/40 text-text-primary transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  }
+                >
+                  <Icon className="size-4" aria-hidden="true" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        {/* Desktop Left Card: Start a conversation & Contact Channels */}
+        <article className="hidden flex-col justify-between rounded-2xl border border-amber bg-surface-card p-5 text-start shadow-lg shadow-black/5 backdrop-blur-md md:col-span-5 md:flex md:p-7">
           <div>
             <h2 className="text-xl font-extrabold tracking-tight text-text-primary md:text-3xl">
               {t("cardTitle")}
@@ -115,14 +149,14 @@ export function ContactSection() {
         </article>
 
         {/* Right Card: Contact Form */}
-        <article className="flex flex-col rounded-2xl border border-amber bg-surface-card p-5 text-start shadow-lg shadow-black/5 backdrop-blur-md md:col-span-7 md:p-7">
+        <article className="flex flex-col rounded-2xl border border-amber bg-surface-card p-3.5 text-start shadow-lg shadow-black/5 backdrop-blur-md md:col-span-7 md:p-7">
           <form
             action={formAction}
             noValidate
-            className="flex h-full flex-col justify-between gap-3.5 md:gap-5"
+            className="flex h-full flex-col justify-between gap-2.5 md:gap-5"
           >
-            <div className="flex flex-1 flex-col gap-3 md:gap-4">
-              <div className="grid grid-cols-2 gap-3 md:gap-4">
+            <div className="flex flex-1 flex-col gap-2.5 md:gap-4">
+              <div className="grid grid-cols-2 gap-2.5 md:gap-4">
                 <div className="flex flex-col gap-1.5">
                   <label
                     htmlFor="contact-name"
@@ -196,14 +230,14 @@ export function ContactSection() {
                 <textarea
                   id="contact-message"
                   name="message"
-                  rows={4}
+                  rows={3}
                   defaultValue={state?.values?.message ?? ""}
                   placeholder={t("messagePlaceholder")}
                   aria-invalid={Boolean(messageError)}
                   aria-describedby={
                     messageError ? "contact-message-error" : undefined
                   }
-                  className={`min-h-24 w-full flex-1 resize-none rounded-xl border bg-input-bg px-3 py-2.5 text-xs text-input-text placeholder:text-text-muted/60 transition-colors focus:border-accent focus:outline-none md:min-h-32 md:px-3.5 md:py-3 md:text-sm ${
+                  className={`min-h-20 w-full flex-1 resize-none rounded-xl border bg-input-bg px-3 py-2 text-xs text-input-text placeholder:text-text-muted/60 transition-colors focus:border-accent focus:outline-none md:min-h-32 md:px-3.5 md:py-3 md:text-sm ${
                     messageError ? "border-red-500/80" : "border-border-subtle"
                   }`}
                 />

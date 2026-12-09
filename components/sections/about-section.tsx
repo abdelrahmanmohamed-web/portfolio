@@ -9,7 +9,7 @@ export function AboutSection() {
 
   return (
     <article
-      className="mt-16 flex min-w-0 flex-1 max-w-[90%] flex-col items-start rounded-2xl p-6 text-start shadow-lg shadow-black/5 backdrop-blur-md sm:mt-20 sm:max-w-xl sm:p-8 md:max-w-2xl"
+      className="mt-0 flex min-w-0 flex-1 max-w-[90%] flex-col items-start rounded-2xl p-6 text-start shadow-lg shadow-black/5 backdrop-blur-md sm:max-w-xl sm:p-8 md:mt-0 md:max-w-2xl"
       style={{
         backgroundColor: "var(--surface-card)",
         border: "1px solid var(--border-subtle)",
@@ -23,7 +23,14 @@ export function AboutSection() {
       </h1>
 
       <p
-        className="mt-3 max-w-prose text-base leading-relaxed sm:mt-4 md:text-lg"
+        className="mt-3 max-w-prose text-sm leading-relaxed md:hidden"
+        style={{ color: "var(--text-muted)" }}
+      >
+        {t("shortBio")}
+      </p>
+
+      <p
+        className="mt-3 hidden max-w-prose text-base leading-relaxed sm:mt-4 md:block md:text-lg"
         style={{ color: "var(--text-muted)" }}
       >
         {t("bio")}

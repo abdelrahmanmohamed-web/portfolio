@@ -12,20 +12,23 @@ interface ProjectCardProps {
   lampPair: 1 | 2 | 3;
 }
 
+const MAX_MOBILE_TOPICS = 5;
+
 export function ProjectCard({ project, lampPair }: ProjectCardProps) {
   const t = useTranslations("projects");
   const [imageError, setImageError] = useState(false);
 
   const showImage = Boolean(project.imageUrl) && !imageError;
+  const extraTopicsCount = project.technologies.length - MAX_MOBILE_TOPICS;
 
   return (
     <article
       data-lamp-pair={lampPair}
       // biome-ignore lint/a11y/noNoninteractiveTabindex: card focus triggers mobile skyline lamp highlight
       tabIndex={0}
-      className="group flex w-full max-w-sm shrink-0 flex-col overflow-hidden rounded-2xl border border-amber bg-surface-card text-start shadow-lg shadow-black/5 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-accent hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:grid md:h-full md:min-w-0 md:flex-1 md:max-w-[24rem] lg:max-w-[26rem] md:grid-rows-[2fr_3fr_1fr]"
+      className="group flex h-[17rem] w-full max-w-sm shrink-0 flex-col justify-between overflow-hidden rounded-2xl border border-amber bg-surface-card text-start shadow-lg shadow-black/5 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-accent hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:grid md:h-full md:min-w-0 md:flex-1 md:max-w-[24rem] lg:max-w-[26rem] md:grid-rows-[2fr_3fr_1fr]"
     >
-      {/* Top 2/6: Project Image (hidden on mobile to fit all 3 cards without vertical scroll) */}
+      {/* Top 2/6: Project Image (hidden on mobile to preserve skyline space) */}
       <div className="relative hidden min-h-0 overflow-hidden border-b border-amber bg-ink/5 md:block">
         {showImage && project.imageUrl ? (
           <Image
@@ -44,26 +47,33 @@ export function ProjectCard({ project, lampPair }: ProjectCardProps) {
       </div>
 
       {/* Middle 3/6: Title, Summary & Technologies */}
-      <div className="flex min-h-0 flex-col justify-between gap-2.5 overflow-hidden border-b border-amber px-3 py-2.5 md:gap-3 md:px-3.5 md:py-4">
+      <div className="flex min-h-0 flex-1 flex-col justify-between gap-2.5 overflow-hidden border-b border-amber px-3.5 py-3 md:gap-3 md:px-3.5 md:py-4">
         <div className="min-h-0 overflow-hidden">
           <h3 className="truncate text-base font-extrabold tracking-tight text-text-primary md:text-lg">
             {project.title}
           </h3>
-          <p className="mt-1.5 line-clamp-2 text-xs leading-snug text-text-muted md:mt-2 md:line-clamp-3 md:text-sm md:leading-relaxed">
+          <p className="mt-1.5 line-clamp-3 text-xs leading-relaxed text-text-muted md:mt-2 md:text-sm">
             {project.description || t("noDescription")}
           </p>
         </div>
 
         {project.technologies.length > 0 && (
           <ul aria-label="Technologies" className="flex flex-wrap gap-1.5">
-            {project.technologies.map((tech) => (
+            {project.technologies.map((tech, index) => (
               <li
                 key={tech}
-                className="shrink-0 rounded-md border border-amber/40 bg-amber/10 px-2 py-0.5 font-mono text-[11px] font-medium text-text-primary md:px-1.5 md:text-[10px]"
+                className={`shrink-0 rounded-md border border-amber/40 bg-amber/10 px-2 py-0.5 font-mono text-[11px] font-medium text-text-primary md:px-1.5 md:text-[10px] ${
+                  index >= MAX_MOBILE_TOPICS ? "hidden md:inline-flex" : ""
+                }`}
               >
                 {tech}
               </li>
             ))}
+            {extraTopicsCount > 0 && (
+              <li className="shrink-0 rounded-md border border-amber/40 bg-amber/10 px-2 py-0.5 font-mono text-[11px] font-medium text-text-muted md:hidden">
+                +{extraTopicsCount}
+              </li>
+            )}
           </ul>
         )}
       </div>

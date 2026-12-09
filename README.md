@@ -143,12 +143,12 @@ npm run dev
 
 ### Useful Scripts
 
-| Script | Description |
-| --- | --- |
-| `npm run dev` | Start development server |
-| `npm run build` | Create production build |
-| `npm run check` | Run Biome format & lint checks |
-| `npm run test:e2e` | Run Playwright end-to-end tests |
+| Script               | Description                                |
+| -------------------- | ------------------------------------------ |
+| `npm run dev`        | Start development server                   |
+| `npm run build`      | Create production build                    |
+| `npm run check`      | Run Biome format & lint checks             |
+| `npm run test:e2e`   | Run Playwright end-to-end tests            |
 | `npm run lighthouse` | Run Lighthouse CI audits (`/en` and `/ar`) |
 
 ## Author
