@@ -1,9 +1,10 @@
 "use client";
 
-import { Mail, Send } from "lucide-react";
+import { AlertCircle, CheckCircle2, Loader2, Mail, Send } from "lucide-react";
 import { useTranslations } from "next-intl";
-import type { ComponentType } from "react";
+import { type ComponentType, useActionState } from "react";
 import { FaGithub, FaLinkedin, FaWhatsapp } from "react-icons/fa";
+import submitContact from "@/lib/actions/contact.actions";
 
 type ContactChannel = {
   id: "email" | "github" | "linkedin" | "whatsapp";
@@ -38,6 +39,11 @@ const CONTACT_CHANNELS: ContactChannel[] = [
 
 export function ContactSection() {
   const t = useTranslations("contact");
+  const [state, formAction, isPending] = useActionState(submitContact, null);
+
+  const nameError = state?.errors?.name?.[0];
+  const emailError = state?.errors?.email?.[0];
+  const messageError = state?.errors?.message?.[0];
 
   return (
     <div className="flex h-full w-full max-w-md flex-col items-center justify-center overflow-hidden py-3 pb-12 md:max-w-5xl md:py-6 md:pb-16">
@@ -108,11 +114,12 @@ export function ContactSection() {
           </ul>
         </article>
 
-        {/* Right Card: Contact Form (UI only) */}
+        {/* Right Card: Contact Form */}
         <article className="flex flex-col rounded-2xl border border-amber bg-surface-card p-5 text-start shadow-lg shadow-black/5 backdrop-blur-md md:col-span-7 md:p-7">
           <form
+            action={formAction}
+            noValidate
             className="flex h-full flex-col justify-between gap-3.5 md:gap-5"
-            onSubmit={(e) => e.preventDefault()}
           >
             <div className="flex flex-1 flex-col gap-3 md:gap-4">
               <div className="grid grid-cols-2 gap-3 md:gap-4">
@@ -127,9 +134,24 @@ export function ContactSection() {
                     id="contact-name"
                     name="name"
                     type="text"
+                    defaultValue={state?.values?.name ?? ""}
                     placeholder={t("namePlaceholder")}
-                    className="w-full rounded-xl border border-border-subtle bg-input-bg px-3 py-2 text-xs text-input-text placeholder:text-text-muted/60 transition-colors focus:border-accent focus:outline-none md:px-3.5 md:py-2.5 md:text-sm"
+                    aria-invalid={Boolean(nameError)}
+                    aria-describedby={
+                      nameError ? "contact-name-error" : undefined
+                    }
+                    className={`w-full rounded-xl border bg-input-bg px-3 py-2 text-xs text-input-text placeholder:text-text-muted/60 transition-colors focus:border-accent focus:outline-none md:px-3.5 md:py-2.5 md:text-sm ${
+                      nameError ? "border-red-500/80" : "border-border-subtle"
+                    }`}
                   />
+                  {nameError && (
+                    <p
+                      id="contact-name-error"
+                      className="text-[11px] font-medium text-red-600 [[data-theme='sunset']_&]:text-red-400 [[data-theme='night']_&]:text-red-400 md:text-xs"
+                    >
+                      {t(nameError)}
+                    </p>
+                  )}
                 </div>
 
                 <div className="flex flex-col gap-1.5">
@@ -143,9 +165,24 @@ export function ContactSection() {
                     id="contact-email"
                     name="email"
                     type="email"
+                    defaultValue={state?.values?.email ?? ""}
                     placeholder={t("emailPlaceholder")}
-                    className="w-full rounded-xl border border-border-subtle bg-input-bg px-3 py-2 text-xs text-input-text placeholder:text-text-muted/60 transition-colors focus:border-accent focus:outline-none md:px-3.5 md:py-2.5 md:text-sm"
+                    aria-invalid={Boolean(emailError)}
+                    aria-describedby={
+                      emailError ? "contact-email-error" : undefined
+                    }
+                    className={`w-full rounded-xl border bg-input-bg px-3 py-2 text-xs text-input-text placeholder:text-text-muted/60 transition-colors focus:border-accent focus:outline-none md:px-3.5 md:py-2.5 md:text-sm ${
+                      emailError ? "border-red-500/80" : "border-border-subtle"
+                    }`}
                   />
+                  {emailError && (
+                    <p
+                      id="contact-email-error"
+                      className="text-[11px] font-medium text-red-600 [[data-theme='sunset']_&]:text-red-400 [[data-theme='night']_&]:text-red-400 md:text-xs"
+                    >
+                      {t(emailError)}
+                    </p>
+                  )}
                 </div>
               </div>
 
@@ -160,20 +197,70 @@ export function ContactSection() {
                   id="contact-message"
                   name="message"
                   rows={4}
+                  defaultValue={state?.values?.message ?? ""}
                   placeholder={t("messagePlaceholder")}
-                  className="min-h-24 w-full flex-1 resize-none rounded-xl border border-border-subtle bg-input-bg px-3 py-2.5 text-xs text-input-text placeholder:text-text-muted/60 transition-colors focus:border-accent focus:outline-none md:min-h-32 md:px-3.5 md:py-3 md:text-sm"
+                  aria-invalid={Boolean(messageError)}
+                  aria-describedby={
+                    messageError ? "contact-message-error" : undefined
+                  }
+                  className={`min-h-24 w-full flex-1 resize-none rounded-xl border bg-input-bg px-3 py-2.5 text-xs text-input-text placeholder:text-text-muted/60 transition-colors focus:border-accent focus:outline-none md:min-h-32 md:px-3.5 md:py-3 md:text-sm ${
+                    messageError ? "border-red-500/80" : "border-border-subtle"
+                  }`}
                 />
+                {messageError && (
+                  <p
+                    id="contact-message-error"
+                    className="text-[11px] font-medium text-red-600 [[data-theme='sunset']_&]:text-red-400 [[data-theme='night']_&]:text-red-400 md:text-xs"
+                  >
+                    {t(messageError)}
+                  </p>
+                )}
               </div>
             </div>
 
-            <button
-              type="submit"
-              data-citadel-trigger="true"
-              className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-accent px-5 py-2.5 text-xs font-semibold text-accent-text transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:w-auto sm:self-end md:px-6 md:py-3 md:text-sm"
-            >
-              <Send className="size-3.5 md:size-4" aria-hidden="true" />
-              <span>{t("submit")}</span>
-            </button>
+            <div className="flex flex-col gap-3">
+              {state?.message && (
+                <div
+                  role={state.success ? "status" : "alert"}
+                  aria-live="polite"
+                  className={`flex items-center gap-2 rounded-xl border px-3.5 py-2.5 text-xs font-medium md:text-sm ${
+                    state.success
+                      ? "border-teal/40 bg-teal/10 text-text-primary"
+                      : "border-red-500/40 bg-red-500/10 text-text-primary"
+                  }`}
+                >
+                  {state.success ? (
+                    <CheckCircle2
+                      className="size-4 shrink-0 text-teal [[data-theme='sunset']_&]:text-emerald-400 [[data-theme='night']_&]:text-emerald-400"
+                      aria-hidden="true"
+                    />
+                  ) : (
+                    <AlertCircle
+                      className="size-4 shrink-0 text-red-600 [[data-theme='sunset']_&]:text-red-400 [[data-theme='night']_&]:text-red-400"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span>{t(state.message)}</span>
+                </div>
+              )}
+
+              <button
+                type="submit"
+                disabled={isPending}
+                data-citadel-trigger="true"
+                className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-accent px-5 py-2.5 text-xs font-semibold text-accent-text transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 sm:w-auto sm:self-end md:px-6 md:py-3 md:text-sm"
+              >
+                {isPending ? (
+                  <Loader2
+                    className="size-3.5 animate-spin md:size-4"
+                    aria-hidden="true"
+                  />
+                ) : (
+                  <Send className="size-3.5 md:size-4" aria-hidden="true" />
+                )}
+                <span>{isPending ? t("sending") : t("submit")}</span>
+              </button>
+            </div>
           </form>
         </article>
       </div>

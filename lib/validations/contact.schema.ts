@@ -4,20 +4,20 @@ export const contactSchema = z.object({
   name: z
     .string()
     .trim()
-    .min(2, { message: "Name must be at least 2 characters long" })
-    .max(50, { message: "Name cannot exceed 50 characters" }),
+    .min(2, { message: "nameMin" })
+    .max(50, { message: "nameMax" }),
 
   email: z
     .string()
     .trim()
-    .min(1, { message: "Email is required" })
-    .email({ message: "Invalid email address" }),
+    .min(1, { message: "emailRequired" })
+    .email({ message: "emailInvalid" }),
 
   message: z
     .string()
     .trim()
-    .min(10, { message: "Message must be at least 10 characters long" })
-    .max(1000, { message: "Message cannot exceed 1000 characters" }),
+    .min(10, { message: "messageMin" })
+    .max(1000, { message: "messageMax" }),
 });
 
 export type ContactSchemaInput = z.infer<typeof contactSchema>;

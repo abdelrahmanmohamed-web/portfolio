@@ -6,6 +6,7 @@
 // Return result object to be used by React useActionState hook
 "use server";
 
+import * as z from "zod";
 import sendContactEmail from "@/lib/services/email.service";
 import { contactSchema } from "@/lib/validations/contact.schema";
 import type { ActionResponse } from "@/types/contact";
@@ -20,14 +21,12 @@ export default async function submitContact(
     message: String(formData.get("message") ?? ""),
   };
 
-  const validatedFields = contactSchema.safeParse(
-    Object.fromEntries(formData.entries()),
-  );
+  const validatedFields = contactSchema.safeParse(values);
   if (!validatedFields.success) {
     return {
       success: false,
-      message: "Please fix the errors.",
-      errors: validatedFields.error.flatten().fieldErrors,
+      message: "validationError",
+      errors: z.flattenError(validatedFields.error).fieldErrors,
       values,
     };
   }
@@ -37,12 +36,13 @@ export default async function submitContact(
   if (!result.success) {
     return {
       success: false,
-      message: "Failed to send email due to a server error. Try again later.",
+      message: "serverError",
+      values,
     };
   }
 
   return {
     success: true,
-    message: "Thank you! Your message has been sent successfully.",
+    message: "success",
   };
 }

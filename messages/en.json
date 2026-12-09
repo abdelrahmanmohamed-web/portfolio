@@ -77,6 +77,16 @@
     "emailPlaceholder": "you@example.com",
     "messageLabel": "Message",
     "messagePlaceholder": "Tell me about your project, timeline, or idea...",
-    "submit": "Send Message"
+    "submit": "Send Message",
+    "sending": "Sending...",
+    "validationError": "Please fix the highlighted errors and try again.",
+    "serverError": "Failed to send your message due to a server error. Please try again later.",
+    "success": "Thank you! Your message has been sent successfully.",
+    "nameMin": "Name must be at least 2 characters long.",
+    "nameMax": "Name cannot exceed 50 characters.",
+    "emailRequired": "Email is required.",
+    "emailInvalid": "Please enter a valid email address.",
+    "messageMin": "Message must be at least 10 characters long.",
+    "messageMax": "Message cannot exceed 1000 characters."
   }
 }
