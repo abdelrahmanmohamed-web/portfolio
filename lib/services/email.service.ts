@@ -19,8 +19,9 @@ export default async function sendContactEmail({
   message,
 }: ContactFormData): Promise<{ success: boolean }> {
   const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) {
-    console.error("RESEND_API_KEY is not configured.");
+  const myEmail = process.env.MY_EMAIL;
+  if (!apiKey || !myEmail) {
+    console.error("RESEND_API_KEY or MY_EMAIL is not configured.");
     return { success: false };
   }
 
@@ -29,9 +30,9 @@ export default async function sendContactEmail({
     const safeName = escapeHtml(name);
     const safeEmail = escapeHtml(email);
     const safeMessage = escapeHtml(message).replace(/\n/g, "<br/>");
-    await resend.emails.send({
+    const { error } = await resend.emails.send({
       from: "Abdelrhman Mohamed <contact@contact.abdelrhman.online>",
-      to: process.env.MY_EMAIL as string,
+      to: myEmail,
       replyTo: email,
       subject: `Portfolio Contact: ${safeName}`,
       html: `
@@ -46,6 +47,12 @@ export default async function sendContactEmail({
         </div>
       `,
     });
+
+    if (error) {
+      console.error("Resend error:", error);
+      return { success: false };
+    }
+
     return { success: true };
   } catch (error) {
     console.error(error);

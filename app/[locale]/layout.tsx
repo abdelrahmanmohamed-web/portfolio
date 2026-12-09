@@ -101,7 +101,7 @@ const personJsonLd = {
 
   url: "https://abdelrhman.online",
 
-  image: "https://abdelrhman.online/profile.jpg",
+  image: "https://abdelrhman.online/hero.jpeg",
 
   jobTitle: "Frontend Developer",
 

@@ -14,7 +14,7 @@ export function proxy(request: NextRequest) {
   // 1. Apply rate limiting only to API routes or Server Actions
   if (
     request.nextUrl.pathname.startsWith("/api/") ||
-    request.nextUrl.pathname.startsWith("/_next/data/")
+    (request.method === "POST" && request.headers.has("next-action"))
   ) {
     const forwarded = request.headers.get("x-forwarded-for");
     const ip = forwarded ? forwarded.split(",")[0] : "127.0.0.1";
