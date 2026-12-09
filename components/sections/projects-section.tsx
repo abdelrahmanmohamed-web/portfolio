@@ -21,7 +21,7 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
   const visibleProjects = projects.slice(0, MAX_FEATURED_PROJECTS);
 
   return (
-    <div className="flex h-full w-full max-w-6xl flex-col items-center justify-center overflow-hidden py-3 pb-10 md:py-6 md:pb-16">
+    <div className="flex h-full w-full max-w-7xl flex-col items-center justify-center overflow-hidden px-4 py-3 pb-10 md:px-6 md:py-6 md:pb-16">
       <h2 className="mb-3 shrink-0 text-center text-xl font-extrabold uppercase tracking-tight text-text-primary sm:mb-4 sm:text-2xl md:mb-5 md:text-3xl">
         {t("title")}
       </h2>
@@ -31,7 +31,7 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
           {t("empty")}
         </div>
       ) : (
-        <div className="flex w-full flex-col items-center justify-center gap-3 md:h-[54dvh] md:min-h-[24rem] md:max-h-[30rem] md:flex-row md:items-stretch md:gap-6">
+        <div className="flex w-full flex-col items-center justify-center gap-4 md:h-[54dvh] md:min-h-[24rem] md:max-h-[30rem] md:flex-row md:items-stretch md:gap-8 lg:gap-10">
           {visibleProjects.map((project, index) => (
             <ProjectCard
               key={project.id}
